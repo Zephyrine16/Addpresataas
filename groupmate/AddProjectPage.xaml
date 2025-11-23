@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             x:Class="groupmate.AddProjectPage"
+             BackgroundColor="#F3E5F5"
+             Title="Add Project">
+    <Grid RowDefinitions="*,Auto">
+
+        <ScrollView Grid.Row="0">
+            <VerticalStackLayout Padding="25" Spacing="20">
+
+                <ImageButton Source="back.png"
+                             HeightRequest="30"
+                             WidthRequest="30"
+                             HorizontalOptions="Start"
+                             BackgroundColor="Transparent"
+                             Clicked="OnBackClicked"
+                             Margin="0,0,0,10"/>
+
+                <Label Text="Add Project with your Groupmate!"
+                       FontSize="28"
+                       FontAttributes="Bold"
+                       HorizontalOptions="Center"
+                       HorizontalTextAlignment="Center"
+                       TextColor="#7B1FA2"/>
+
+                <Image Source="add_image.png"
+                       HeightRequest="280"
+                       HorizontalOptions="Center"
+                       Margin="0,20"/>
+
+                <Label Text="Name your Group name!"
+                       FontSize="16"
+                       TextColor="#4A148C"
+                       FontAttributes="Bold"
+                       HorizontalOptions="Start"/>
+
+                <Border Stroke="#B39DDB"
+                        StrokeThickness="1.5"
+                        StrokeShape="RoundRectangle 25"
+                        HeightRequest="55"
+                        BackgroundColor="White"
+                        Padding="15,0">
+                    <Entry x:Name="ProjectNameEntry"
+                           Placeholder=""
+                           BackgroundColor="Transparent"
+                           TextColor="Black"
+                           VerticalOptions="Center"/>
+                </Border>
+
+                <Button Text="Next!"
+                        TextColor="White"
+                        CornerRadius="25"
+                        HeightRequest="55"
+                        FontAttributes="Bold"
+                        FontSize="18"
+                        Margin="0,20,0,0"
+                        Clicked="OnNextClicked">
+                    <Button.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                            <GradientStop Color="#AB47BC" Offset="0.0"/>
+                            <GradientStop Color="#7B1FA2" Offset="1.0"/>
+                        </LinearGradientBrush>
+                    </Button.Background>
+                </Button>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <Border Grid.Row="1"
+                Stroke="#7B1FA2"
+                StrokeThickness="1"
+                HeightRequest="70"
+                StrokeShape="RoundRectangle 35"
+                Background="White"
+                Margin="40,0,40,20"
+                HorizontalOptions="Fill"
+                VerticalOptions="End"
+                Shadow="{Shadow Radius=10, Opacity=0.1}">
+
+            <Grid ColumnDefinitions="*,*">
+
+                <VerticalStackLayout Grid.Column="0" HorizontalOptions="Center" VerticalOptions="Center" Spacing="2">
+                    <Image Source="book.png" WidthRequest="24" HeightRequest="24">
+                        <Image.Behaviors>
+                            <toolkit:IconTintColorBehavior TintColor="#7B1FA2"/>
+                        </Image.Behaviors>
+                    </Image>
+                    <Label Text="add project" FontSize="10" TextColor="#7B1FA2" FontAttributes="Bold"/>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Grid.Column="1" HorizontalOptions="Center" VerticalOptions="Center" Spacing="2">
+                    <VerticalStackLayout.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnJoinProjectTapped"/>
+                    </VerticalStackLayout.GestureRecognizers>
+
+                    <Image Source="searchproj.png" WidthRequest="24" HeightRequest="24">
+                        <Image.Behaviors>
+                            <toolkit:IconTintColorBehavior TintColor="#7B1FA2"/>
+                        </Image.Behaviors>
+                    </Image>
+                    <Label Text="join project" FontSize="10" TextColor="#7B1FA2"/>
+                </VerticalStackLayout>
+
+            </Grid>
+        </Border>
+
+    </Grid>
+</ContentPage>

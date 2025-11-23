@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="groupmate.JoinProjectPage"
+             BackgroundColor="#F4E6FF"
+             Title="Join Project">
+
+    <Grid RowDefinitions="*,Auto">
+
+        <ScrollView Grid.Row="0">
+            <VerticalStackLayout Padding="20" Spacing="20">
+
+                <HorizontalStackLayout Spacing="10" VerticalOptions="Start" HorizontalOptions="Start">
+                    <ImageButton Source="back.png"
+                                 HeightRequest="24"
+                                 WidthRequest="24"
+                                 BackgroundColor="Transparent"
+                                 Clicked="OnBackClicked"/>
+                    <Label Text="Join a Project"
+                           FontSize="30"
+                           FontAttributes="Bold"
+                           TextColor="#3D0066"
+                           VerticalOptions="Center"/>
+                </HorizontalStackLayout>
+
+                <Image Source="niggers.png"
+                       HeightRequest="250"
+                       HorizontalOptions="Center"/>
+
+                <Label Text="Enter an invite code below to join an existing group"
+                       FontSize="14"
+                       TextColor="#3D0066"
+                       HorizontalOptions="Center"/>
+
+                <Border Stroke="#B39DDB"
+                        StrokeThickness="1.5"
+                        StrokeShape="RoundRectangle 25"
+                        HeightRequest="55"
+                        BackgroundColor="White"
+                        Padding="15,0">
+                    <Entry x:Name="InviteCodeEntry"
+                           Placeholder="Enter code (e.g. A1B2C)"
+                           PlaceholderColor="Gray"
+                           BackgroundColor="Transparent"
+                           TextColor="Black"
+                           VerticalOptions="Center"
+                           HorizontalOptions="Fill"/>
+                </Border>
+
+                <Button Text="Join Group!"
+                        BackgroundColor="#C68BFF"
+                        TextColor="White"
+                        CornerRadius="20"
+                        HeightRequest="50"
+                        Clicked="OnJoinClicked"/>
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <Border Grid.Row="1"
+                StrokeThickness="0"
+                HeightRequest="80"
+                StrokeShape="RoundRectangle 25"
+                Background="#E5D4FF"
+                Margin="100,0,100,20"
+                HorizontalOptions="Fill"
+                VerticalOptions="End">
+
+            <HorizontalStackLayout HorizontalOptions="Center"
+                                   VerticalOptions="Center"
+                                   Spacing="60">
+
+                <VerticalStackLayout Spacing="3" HorizontalOptions="Center">
+                    <VerticalStackLayout.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnAddProjectTapped"/>
+                    </VerticalStackLayout.GestureRecognizers>
+
+                    <Image Source="book.png" WidthRequest="25" HeightRequest="25"/>
+                    <Label Text="add project" FontSize="12" TextColor="#3D0066" HorizontalOptions="Center"/>
+                </VerticalStackLayout>
+
+                <Border WidthRequest="60"
+                        HeightRequest="60"
+                        Background="#7F00FF"
+                        StrokeThickness="0"
+                        StrokeShape="RoundRectangle 30"
+                        HorizontalOptions="Center">
+
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnHomeClicked"/>
+                    </Border.GestureRecognizers>
+
+                    <Image Source="home.png" WidthRequest="30" HeightRequest="30" HorizontalOptions="Center" VerticalOptions="Center"/>
+                </Border>
+
+                <VerticalStackLayout Spacing="3" HorizontalOptions="Center">
+                    <Image Source="join_icon.png" WidthRequest="25" HeightRequest="25"/>
+                    <Label Text="join project" FontSize="12" TextColor="#3D0066" FontAttributes="Bold" HorizontalOptions="Center"/>
+                </VerticalStackLayout>
+
+            </HorizontalStackLayout>
+        </Border>
+
+    </Grid>
+</ContentPage>

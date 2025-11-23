@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="groupmate.Chat"
+             Title="Chat"
+             BackgroundColor="#F9ECFF">
+
+    <Grid RowDefinitions="Auto,*,Auto">
+
+        <Grid Grid.Row="0" 
+              Padding="20,10" 
+              ColumnDefinitions="Auto,*,Auto" 
+              VerticalOptions="Start" 
+              BackgroundColor="#8B37CC">
+
+            <ImageButton Source="back.png" WidthRequest="30" BackgroundColor="Transparent" Clicked="OnBackClicked"/>
+            <Label x:Name="GroupTitleLabel" Grid.Column="1" Text="Group Name" HorizontalOptions="Center" VerticalOptions="Center" FontSize="28" TextColor="#E8CAFF" FontAttributes="Bold"/>
+            <ImageButton Grid.Column="2" Source="info.png" WidthRequest="35" BackgroundColor="Transparent" Clicked="OnInfoClicked"/>
+        </Grid>
+
+        <Grid Grid.Row="1">
+
+            <CollectionView x:Name="MessagesList" 
+                            Margin="20,10"
+                            VerticalOptions="End">
+
+                <CollectionView.ItemsLayout>
+                    <LinearItemsLayout Orientation="Vertical" ItemSpacing="10"/>
+                </CollectionView.ItemsLayout>
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <VerticalStackLayout Spacing="2" HorizontalOptions="{Binding Alignment}">
+
+                            <Label Text="{Binding SenderName}" 
+                                   FontSize="11" 
+                                   TextColor="#5A2A82" 
+                                   FontAttributes="Bold"
+                                   Margin="5,0,5,0"
+                                   HorizontalOptions="{Binding Alignment}"/>
+
+                            <Border BackgroundColor="{Binding BubbleColor}" 
+                                    StrokeThickness="0" 
+                                    StrokeShape="RoundRectangle 15" 
+                                    Padding="12,8" 
+                                    HorizontalOptions="{Binding Alignment}">
+                                <Label Text="{Binding Text}" 
+                                       TextColor="{Binding TextColor}" 
+                                       FontSize="16" 
+                                       LineBreakMode="WordWrap" 
+                                       MaximumWidthRequest="250"/>
+                            </Border>
+
+                        </VerticalStackLayout>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </Grid>
+
+        <Grid Grid.Row="2" 
+              Padding="15" 
+              ColumnDefinitions="*,Auto" 
+              BackgroundColor="#D7B6FF">
+
+            <Border StrokeThickness="0" Background="White" StrokeShape="RoundRectangle 25" HeightRequest="50" Padding="15,0">
+                <Entry x:Name="MessageEntry" 
+                       Placeholder="Type a message..." 
+                       TextColor="#3D0066" 
+                       PlaceholderColor="#9966CC" 
+                       BackgroundColor="Transparent" 
+                       FontSize="16"
+                       VerticalOptions="Center"/>
+            </Border>
+
+            <ImageButton Grid.Column="1" 
+                         Source="send_icon.png" 
+                         BackgroundColor="Transparent" 
+                         WidthRequest="45" 
+                         HeightRequest="45" 
+                         Margin="10,0,0,0"
+                         Clicked="OnSendClicked"/>
+        </Grid>
+
+    </Grid>
+</ContentPage>

@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="groupmate.ProfilePage"
+             Title="ProfilePage"
+             BackgroundColor="#F3E8FF">
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="0">
+
+            <Grid HeightRequest="120" BackgroundColor="#A855F7">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="40" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="40" />
+                </Grid.ColumnDefinitions>
+
+                <Label x:Name="BackLabel" Text="‹" FontSize="28" TextColor="White" VerticalOptions="Center" HorizontalOptions="Center">
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnBackTapped" />
+                    </Label.GestureRecognizers>
+                </Label>
+
+                <Label Text="Profile" Grid.Column="1" FontSize="20" FontAttributes="Bold" TextColor="White" VerticalOptions="Center" HorizontalOptions="Center" />
+            </Grid>
+
+            <VerticalStackLayout Padding="18" Spacing="14">
+
+                <Frame WidthRequest="90" HeightRequest="90" CornerRadius="45" BackgroundColor="#E6E6E6" HasShadow="False" HorizontalOptions="Center" TranslationY="-40">
+                    <Image x:Name="UserProfileImage" Source="profile_placeholder.png" Aspect="AspectFill" />
+                </Frame>
+
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <Label x:Name="NameLabel" Text="Loading..." FontAttributes="Bold" FontSize="18" TextColor="#0f172a" VerticalOptions="Center" />
+
+                    <Button x:Name="EditProfileButton" Text="Edit Profile" Grid.Column="1" BackgroundColor="White" TextColor="#3B0764" CornerRadius="20" HeightRequest="36" WidthRequest="120" Clicked="OnEditProfileClicked" />
+                </Grid>
+
+                <Frame BackgroundColor="#E6D9FF" CornerRadius="16" Padding="8,6" HasShadow="False" HorizontalOptions="Start">
+                    <Label x:Name="EmailLabel" Text="loading..." TextColor="#6B21A8" FontSize="13" />
+                </Frame>
+
+                <Grid BackgroundColor="#EDDFFF" Padding="10" ColumnSpacing="8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="60" />
+                    </Grid.ColumnDefinitions>
+                    <Label Text="Total Projects" VerticalOptions="Center" TextColor="#6B21A8" />
+                    <Frame Grid.Column="1" BackgroundColor="#F3ECFF" CornerRadius="8" Padding="6" HorizontalOptions="End" VerticalOptions="Center" HasShadow="False">
+                        <Label x:Name="TotalProjectsValueLabel" Text="0" TextColor="#6B21A8" HorizontalOptions="Center" VerticalOptions="Center" />
+                    </Frame>
+                </Grid>
+
+                <Grid ColumnSpacing="12">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Frame BackgroundColor="#FCA5A5" CornerRadius="12" Padding="14" HasShadow="False">
+                        <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center">
+                            <Label Text="Total Collaborated" TextColor="White" FontSize="12" HorizontalOptions="Center" />
+                            <Label x:Name="CollaboratedValueLabel" Text="0" FontSize="36" TextColor="White" FontAttributes="Bold" HorizontalOptions="Center" />
+                        </VerticalStackLayout>
+                    </Frame>
+                    <Frame Grid.Column="1" BackgroundColor="#6EA8FF" CornerRadius="12" Padding="14" HasShadow="False">
+                        <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center">
+                            <Label Text="Total Failed" TextColor="White" FontSize="12" HorizontalOptions="Center" />
+                            <Label x:Name="FailedValueLabel" Text="0" FontSize="36" TextColor="White" FontAttributes="Bold" HorizontalOptions="Center" />
+                        </VerticalStackLayout>
+                    </Frame>
+                </Grid>
+
+                <Button x:Name="GettingStartButton" Text="Getting Start" BackgroundColor="White" TextColor="#A855F7" CornerRadius="20" HeightRequest="36" Clicked="OnGettingStartClicked" />
+                <Button x:Name="AboutUsButton" Text="About Us" BackgroundColor="White" TextColor="#A855F7" CornerRadius="20" HeightRequest="36" Clicked="OnAboutUsClicked" />
+                <Button x:Name="LogoutButton" Text="Log out" BackgroundColor="#A855F7" TextColor="White" CornerRadius="20" HeightRequest="40" Clicked="OnLogoutClicked" />
+
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

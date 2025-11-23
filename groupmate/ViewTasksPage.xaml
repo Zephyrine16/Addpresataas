@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="groupmate.ViewTasksPage"
+             BackgroundColor="#F5E8FF"
+             Title="Tasks">
+
+    <Grid>
+        <Border BackgroundColor="#9B30FF"
+                HeightRequest="220"
+                StrokeThickness="0"
+                HorizontalOptions="Fill"
+                VerticalOptions="Start"
+                StrokeShape="RoundRectangle 0,0,40,40" />
+
+        <Label Text="←"
+               FontSize="32"
+               TextColor="White"
+               Margin="20,40,0,0"
+               VerticalOptions="Start"
+               HorizontalOptions="Start">
+            <Label.GestureRecognizers>
+                <TapGestureRecognizer Tapped="OnBackTapped"/>
+            </Label.GestureRecognizers>
+        </Label>
+
+        <VerticalStackLayout Margin="70,80,0,0" VerticalOptions="Start" HorizontalOptions="Start">
+            <Label x:Name="ProjectNameLabel"
+                   Text="Project Name"
+                   FontSize="34"
+                   FontAttributes="Bold"
+                   TextColor="White"/>
+
+            <Label x:Name="TaskCountLabel"
+                   Text="0 tasks"
+                   FontSize="16"
+                   TextColor="#E8D4FF"/>
+        </VerticalStackLayout>
+
+        <Button Text="+ Add Task"
+                WidthRequest="140"
+                HeightRequest="45"
+                BackgroundColor="White"
+                TextColor="#9B30FF"
+                CornerRadius="16"
+                FontSize="16"
+                FontAttributes="Bold"
+                Margin="0,75,20,0"
+                HorizontalOptions="End"
+                VerticalOptions="Start"
+                Clicked="OnAddTaskClicked"/>
+
+        <Grid Margin="0,220,0,0" RowDefinitions="Auto,*">
+
+            <Label Text="To do:" 
+                   FontSize="26"
+                   FontAttributes="Bold"
+                   TextColor="#7A3EB1"
+                   Margin="20,10,0,10"/>
+
+            <CollectionView Grid.Row="1" x:Name="TaskList" Margin="20,0">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border BackgroundColor="#A63AFC"
+                                StrokeThickness="0"
+                                Padding="18"
+                                StrokeShape="RoundRectangle 15"
+                                Margin="0,0,0,14">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <VerticalStackLayout>
+                                    <Label Text="{Binding Title}"
+                                           TextColor="White"
+                                           FontSize="18"
+                                           FontAttributes="Bold"/>
+
+                                    <Label Text="{Binding AssignedTo}"
+                                           TextColor="#F4DFFF"
+                                           FontSize="14"/>
+
+                                    <Label Text="{Binding Time}"
+                                           TextColor="White"
+                                           FontSize="14"
+                                           Margin="0,6,0,0"/>
+                                </VerticalStackLayout>
+
+                                <CheckBox Grid.Column="1"
+                                          IsChecked="{Binding IsCompleted}"
+                                          VerticalOptions="Center"
+                                          Color="White"/>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+
+                <CollectionView.EmptyView>
+                    <Label Text="No tasks yet. Click '+ Add Task' to begin!" 
+                           TextColor="Gray" 
+                           HorizontalOptions="Center" 
+                           VerticalOptions="Start" 
+                           Margin="0,20,0,0"/>
+                </CollectionView.EmptyView>
+            </CollectionView>
+        </Grid>
+
+    </Grid>
+</ContentPage>

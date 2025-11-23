@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="groupmate.Notification"
+             Title="Notifications"
+             BackgroundColor="#F4E6FF">
+
+    <Grid RowDefinitions="Auto,*">
+
+        <Grid Grid.Row="0" HeightRequest="80" Padding="20,20,20,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <ImageButton Source="back.png"
+                         Grid.Column="0"
+                         HeightRequest="24"
+                         WidthRequest="24"
+                         HorizontalOptions="Start"
+                         VerticalOptions="Center"
+                         BackgroundColor="Transparent"
+                         Clicked="OnBackClicked"/>
+
+            <Label Grid.Column="1"
+                   Text="Notifications"
+                   TextColor="#3D0066"
+                   FontSize="24"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"
+                   VerticalOptions="Center"
+                   Margin="-24,0,0,0"/>
+        </Grid>
+
+        <CollectionView Grid.Row="1" 
+                        x:Name="NotificationList" 
+                        Margin="20">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border StrokeThickness="0"
+                            StrokeShape="RoundRectangle 15"
+                            BackgroundColor="White"
+                            Padding="15"
+                            Margin="0,0,0,15">
+
+                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="15">
+                            <Border Grid.Column="0" HeightRequest="40" WidthRequest="40" StrokeShape="RoundRectangle 20" BackgroundColor="#E5D4FF" StrokeThickness="0">
+                                <Image Source="notification.png" HeightRequest="20" WidthRequest="20" HorizontalOptions="Center" VerticalOptions="Center"/>
+                            </Border>
+
+                            <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
+                                <Label Text="{Binding Title}" TextColor="#3D0066" FontAttributes="Bold" FontSize="16"/>
+                                <Label Text="{Binding Description}" TextColor="Gray" FontSize="12" LineBreakMode="TailTruncation"/>
+                            </VerticalStackLayout>
+
+                            <Label Grid.Column="2" Text="{Binding Time}" TextColor="#7F00FF" FontSize="11" VerticalOptions="Start"/>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+            <CollectionView.EmptyView>
+                <VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center" Spacing="10">
+                    <Label Text="No new notifications" TextColor="Gray" HorizontalOptions="Center"/>
+                </VerticalStackLayout>
+            </CollectionView.EmptyView>
+        </CollectionView>
+
+    </Grid>
+</ContentPage>

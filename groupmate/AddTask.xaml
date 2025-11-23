@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="groupmate.AddTask"
+             Title="AddTask" 
+             BackgroundColor="#9638E0">
+
+    <Grid RowDefinitions="Auto, *">
+
+        <Grid Grid.Row="0" ColumnDefinitions="Auto, *" Padding="20,15" HeightRequest="80">
+            <ImageButton Grid.Column="0" 
+                         HeightRequest="40" 
+                         WidthRequest="40" 
+                         HorizontalOptions="Start" 
+                         VerticalOptions="Center" 
+                         BackgroundColor="Transparent" 
+                         Clicked="OnBackClicked">
+                <ImageButton.Source>
+                    <FontImageSource Glyph="&lt;" Color="White" Size="30" FontFamily="OpenSansSemibold" />
+                </ImageButton.Source>
+            </ImageButton>
+
+            <Label Grid.Column="1" 
+                   Text="Add a task" 
+                   TextColor="#F4E6FF" 
+                   FontSize="24" 
+                   FontAttributes="Bold" 
+                   HorizontalOptions="Center" 
+                   VerticalOptions="Center" 
+                   Margin="-40,0,0,0"/>
+        </Grid>
+
+        <Border Grid.Row="1" BackgroundColor="#F4E9FD" StrokeThickness="0" Margin="0,10,0,0">
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="40,40,0,0" />
+            </Border.StrokeShape>
+
+            <ScrollView>
+                <VerticalStackLayout Spacing="20" Padding="30,20">
+
+                    <Label x:Name="ProjectNameLabel" 
+                           Text="Loading..." 
+                           TextColor="#9747FF" 
+                           FontSize="28" 
+                           FontAttributes="Bold" 
+                           HorizontalOptions="Center">
+                        <Label.Shadow>
+                            <Shadow Brush="#BF89FF" Offset="2,2" Radius="5" Opacity="0.5"/>
+                        </Label.Shadow>
+                    </Label>
+
+                    <VerticalStackLayout Spacing="5">
+                        <Label Text="Name the task" TextColor="#9747FF" FontAttributes="Bold"/>
+                        <Border Stroke="#D1C4E9" StrokeThickness="1" BackgroundColor="#F3E5F5" HeightRequest="50">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="15"/>
+                            </Border.StrokeShape>
+                            <Entry x:Name="TaskNameEntry" Placeholder="Enter task name..." TextColor="#4A148C" Margin="10,0"/>
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="5">
+                        <Label Text="Assign Member" TextColor="#9747FF" FontAttributes="Bold"/>
+                        <Border Stroke="#D1C4E9" StrokeThickness="1" BackgroundColor="#F3E5F5" HeightRequest="50">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="15"/>
+                            </Border.StrokeShape>
+                            <Grid ColumnDefinitions="*, Auto" Padding="10,0">
+                                <Picker x:Name="MemberPicker" Grid.Column="0" Title="Select a member" TextColor="#4A148C" TitleColor="#9E80C3"/>
+                                <Label Grid.Column="1" Text="▼" TextColor="#9747FF" FontAttributes="Bold" VerticalOptions="Center" Margin="0,0,10,0"/>
+                            </Grid>
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="5">
+                        <Label Text="Pick time" TextColor="#9747FF" FontAttributes="Bold"/>
+
+                        <Border Stroke="#D1C4E9" StrokeThickness="1" BackgroundColor="#F3E5F5" HeightRequest="60">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="15"/>
+                            </Border.StrokeShape>
+
+                            <Grid>
+                                <HorizontalStackLayout Spacing="10" 
+                                                       HorizontalOptions="Center" 
+                                                       VerticalOptions="Center">
+                                    <Image Source="clock.png" 
+                                           WidthRequest="24" 
+                                           HeightRequest="24" 
+                                           VerticalOptions="Center"/>
+
+                                    <Label x:Name="TimeDisplayLabel" 
+                                           Text="12:00 PM" 
+                                           TextColor="#9638E0" 
+                                           FontSize="16" 
+                                           FontAttributes="Bold"
+                                           VerticalOptions="Center"/>
+                                </HorizontalStackLayout>
+
+                                <TimePicker x:Name="RealTimePicker"
+                                            TextColor="Transparent"
+                                            BackgroundColor="Transparent"
+                                            Opacity="0"
+                                            HorizontalOptions="Fill"
+                                            VerticalOptions="Fill"
+                                            PropertyChanged="OnTimeSelected"/>
+                            </Grid>
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <Button Text="Create Task" 
+                            BackgroundColor="#9638E0" 
+                            TextColor="White" 
+                            FontAttributes="Bold" 
+                            FontSize="18" 
+                            CornerRadius="20" 
+                            HeightRequest="60" 
+                            Margin="0,30,0,20" 
+                            Clicked="OnCreateTaskClicked">
+                        <Button.Shadow>
+                            <Shadow Brush="#9747FF" Offset="0,4" Radius="8" Opacity="0.4"/>
+                        </Button.Shadow>
+                    </Button>
+
+                </VerticalStackLayout>
+            </ScrollView>
+        </Border>
+    </Grid>
+</ContentPage>

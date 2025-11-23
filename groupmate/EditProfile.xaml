@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="groupmate.EditProfile"
+             Title="EditProfile"
+             BackgroundColor="#F3E8FF">
+
+    <VerticalStackLayout Padding="18" Spacing="12">
+
+        <Grid HeightRequest="80">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="40" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="40" />
+            </Grid.ColumnDefinitions>
+
+            <Label Text="‹" FontSize="28" TextColor="#0f172a" VerticalOptions="Center" HorizontalOptions="Center">
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnBackTapped" />
+                </Label.GestureRecognizers>
+            </Label>
+
+            <Label Text="Choose Profile" Grid.Column="1" FontSize="22" FontAttributes="Bold" TextColor="#3B0764" VerticalOptions="Center" HorizontalOptions="Center" />
+        </Grid>
+
+        <ScrollView>
+            <VerticalStackLayout Spacing="18">
+                <Label Text="Select an avatar or upload your own" 
+                       TextColor="Gray" HorizontalOptions="Center" FontSize="14"/>
+
+                <Grid ColumnSpacing="18" RowSpacing="18" Margin="0,10,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <Border x:Name="Avatar1" Grid.Row="0" Grid.Column="0" WidthRequest="110" HeightRequest="110" StrokeShape="RoundRectangle 55" StrokeThickness="0" BackgroundColor="White">
+                        <Image Source="avatar_1.png" Aspect="AspectFill" />
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnAvatarSelected" CommandParameter="avatar_1.png"/>
+                        </Border.GestureRecognizers>
+                    </Border>
+
+                    <Border x:Name="Avatar2" Grid.Row="0" Grid.Column="1" WidthRequest="110" HeightRequest="110" StrokeShape="RoundRectangle 55" StrokeThickness="0" BackgroundColor="White">
+                        <Image Source="avatar_2.png" Aspect="AspectFill" />
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnAvatarSelected" CommandParameter="avatar_2.png"/>
+                        </Border.GestureRecognizers>
+                    </Border>
+
+                    <Border x:Name="Avatar3" Grid.Row="1" Grid.Column="0" WidthRequest="110" HeightRequest="110" StrokeShape="RoundRectangle 55" StrokeThickness="0" BackgroundColor="White">
+                        <Image Source="avatar_3.png" Aspect="AspectFill" />
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnAvatarSelected" CommandParameter="avatar_3.png"/>
+                        </Border.GestureRecognizers>
+                    </Border>
+
+                    <Border x:Name="Avatar4" Grid.Row="1" Grid.Column="1" WidthRequest="110" HeightRequest="110" StrokeShape="RoundRectangle 55" StrokeThickness="0" BackgroundColor="White">
+                        <Image Source="avatar_4.png" Aspect="AspectFill" />
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnAvatarSelected" CommandParameter="avatar_4.png"/>
+                        </Border.GestureRecognizers>
+                    </Border>
+
+                    <Border x:Name="Avatar5" Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" WidthRequest="130" HeightRequest="130" StrokeShape="RoundRectangle 65" StrokeThickness="0" BackgroundColor="White" HorizontalOptions="Center">
+                        <Image Source="avatar_5.png" Aspect="AspectFill" />
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnAvatarSelected" CommandParameter="avatar_5.png"/>
+                        </Border.GestureRecognizers>
+                    </Border>
+                </Grid>
+
+                <Button Text="Upload from Gallery" 
+                        BackgroundColor="White" 
+                        TextColor="#A855F7" 
+                        BorderColor="#A855F7"
+                        BorderWidth="1"
+                        CornerRadius="28" 
+                        HeightRequest="56" 
+                        HorizontalOptions="Center" 
+                        WidthRequest="220" 
+                        Margin="0,10,0,0"
+                        Clicked="OnUploadClicked" />
+
+                <Button Text="Save Changes" 
+                        BackgroundColor="#A855F7" 
+                        TextColor="White" 
+                        CornerRadius="28" 
+                        HeightRequest="56" 
+                        HorizontalOptions="Center" 
+                        WidthRequest="220" 
+                        Clicked="OnSaveClicked" />
+
+            </VerticalStackLayout>
+        </ScrollView>
+    </VerticalStackLayout>
+</ContentPage>

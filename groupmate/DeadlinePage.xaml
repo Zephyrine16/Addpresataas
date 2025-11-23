@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="groupmate.DeadlinePage"
+             BackgroundColor="#F4E6FF"
+             Title="Deadline Page">
+
+    <Grid Padding="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <ImageButton Source="back.png"
+                     WidthRequest="28"
+                     HeightRequest="28"
+                     BackgroundColor="Transparent"
+                     HorizontalOptions="Start"
+                     Clicked="OnBackClicked"/>
+
+        <VerticalStackLayout Grid.Row="1" Spacing="25" VerticalOptions="Start" Margin="0,20,0,0">
+
+            <Label Text="Make deadlines for your Project!"
+                   FontSize="22"
+                   FontAttributes="Bold"
+                   TextColor="#2D2D2D"/>
+
+            <Label Text="Choose a day and time in the future you want your project to be done"
+                   FontSize="14"
+                   TextColor="#6D6D6D"/>
+
+            <Frame BorderColor="#6C2BD1"
+                   BackgroundColor="White"
+                   CornerRadius="12"
+                   Padding="12"
+                   HasShadow="False">
+                <HorizontalStackLayout Spacing="12">
+                    <Image Source="pick.png" WidthRequest="24" HeightRequest="24"/>
+                    <VerticalStackLayout>
+                        <Label Text="Pick Date" FontSize="13" TextColor="#6C2BD1"/>
+                        <DatePicker x:Name="ProjectDatePicker"
+                                    TextColor="#2D2D2D"
+                                    BackgroundColor="Transparent"
+                                    Format="MMMM dd, yyyy"/>
+                    </VerticalStackLayout>
+                </HorizontalStackLayout>
+            </Frame>
+
+            <Frame BorderColor="#6C2BD1"
+                   BackgroundColor="White"
+                   CornerRadius="12"
+                   Padding="12"
+                   HasShadow="False">
+                <HorizontalStackLayout Spacing="12">
+                    <Image Source="clock.png" WidthRequest="24" HeightRequest="24"/>
+                    <VerticalStackLayout>
+                        <Label Text="Pick Time" FontSize="13" TextColor="#6C2BD1"/>
+                        <TimePicker x:Name="ProjectTimePicker"
+                                    TextColor="#2D2D2D"
+                                    BackgroundColor="Transparent"
+                                    Format="h:mm tt"/>
+                    </VerticalStackLayout>
+                </HorizontalStackLayout>
+            </Frame>
+
+            <Button Text="Finish Project Setup"
+                    HeightRequest="55"
+                    CornerRadius="30"
+                    TextColor="White"
+                    Margin="0,30,0,0"
+                    Clicked="OnNextClicked">
+                <Button.Background>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                        <GradientStop Color="#A020F0" Offset="0.0"/>
+                        <GradientStop Color="#5620D0" Offset="1.0"/>
+                    </LinearGradientBrush>
+                </Button.Background>
+            </Button>
+
+        </VerticalStackLayout>
+    </Grid>
+</ContentPage>
