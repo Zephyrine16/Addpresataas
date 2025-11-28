@@ -4,6 +4,8 @@ build_property.EnableSingleFileAnalyzer =
 build_property.EnableTrimAnalyzer = false
 build_property.IncludeAllContentForSelfExtract = 
 build_property.TargetFramework = net9.0-maccatalyst
+build_property.TargetFrameworkIdentifier = .NETCoreApp
+build_property.TargetFrameworkVersion = v9.0
 build_property.TargetPlatformMinVersion = 
 build_property.UsingMicrosoftNETSdkWeb = 
 build_property.ProjectTypeGuids = 
@@ -12,175 +14,175 @@ build_property.PlatformNeutralAssembly =
 build_property.EnforceExtendedAnalyzerRules = 
 build_property._SupportedPlatformList = Linux,macOS,Windows
 build_property.RootNamespace = groupmate
-build_property.ProjectDir = C:\Users\dizon\source\repos\Addpresataas\groupmate\
+build_property.ProjectDir = C:\Users\elyza\addpresataas\groupmate\
 build_property.EnableComHosting = 
 build_property.EnableGeneratedComInterfaceComImportInterop = 
 build_property.EffectiveAnalysisLevelStyle = 9.0
 build_property.EnableCodeStyleSeverity = 
 
-[C:/Users/dizon/source/repos/Addpresataas/groupmate/AboutUsPage.xaml]
+[C:/Users/elyza/addpresataas/groupmate/AboutUsPage.xaml]
 build_metadata.AdditionalFiles.GenKind = Xaml
 build_metadata.AdditionalFiles.ManifestResourceName = groupmate.AboutUsPage.xaml
 build_metadata.AdditionalFiles.TargetPath = AboutUsPage.xaml
 build_metadata.AdditionalFiles.RelativePath = AboutUsPage.xaml
 
-[C:/Users/dizon/source/repos/Addpresataas/groupmate/AddProjectPage.xaml]
+[C:/Users/elyza/addpresataas/groupmate/AddProjectPage.xaml]
 build_metadata.AdditionalFiles.GenKind = Xaml
 build_metadata.AdditionalFiles.ManifestResourceName = groupmate.AddProjectPage.xaml
 build_metadata.AdditionalFiles.TargetPath = AddProjectPage.xaml
 build_metadata.AdditionalFiles.RelativePath = AddProjectPage.xaml
 
-[C:/Users/dizon/source/repos/Addpresataas/groupmate/AddTask.xaml]
+[C:/Users/elyza/addpresataas/groupmate/AddTask.xaml]
 build_metadata.AdditionalFiles.GenKind = Xaml
 build_metadata.AdditionalFiles.ManifestResourceName = groupmate.AddTask.xaml
 build_metadata.AdditionalFiles.TargetPath = AddTask.xaml
 build_metadata.AdditionalFiles.RelativePath = AddTask.xaml
 
-[C:/Users/dizon/source/repos/Addpresataas/groupmate/App.xaml]
+[C:/Users/elyza/addpresataas/groupmate/App.xaml]
 build_metadata.AdditionalFiles.GenKind = Xaml
 build_metadata.AdditionalFiles.ManifestResourceName = groupmate.App.xaml
 build_metadata.AdditionalFiles.TargetPath = App.xaml
 build_metadata.AdditionalFiles.RelativePath = App.xaml
 
-[C:/Users/dizon/source/repos/Addpresataas/groupmate/AppShell.xaml]
+[C:/Users/elyza/addpresataas/groupmate/AppShell.xaml]
 build_metadata.AdditionalFiles.GenKind = Xaml
 build_metadata.AdditionalFiles.ManifestResourceName = groupmate.AppShell.xaml
 build_metadata.AdditionalFiles.TargetPath = AppShell.xaml
 build_metadata.AdditionalFiles.RelativePath = AppShell.xaml
 
-[C:/Users/dizon/source/repos/Addpresataas/groupmate/Chat.xaml]
+[C:/Users/elyza/addpresataas/groupmate/Chat.xaml]
 build_metadata.AdditionalFiles.GenKind = Xaml
 build_metadata.AdditionalFiles.ManifestResourceName = groupmate.Chat.xaml
 build_metadata.AdditionalFiles.TargetPath = Chat.xaml
 build_metadata.AdditionalFiles.RelativePath = Chat.xaml
 
-[C:/Users/dizon/source/repos/Addpresataas/groupmate/CreateCodePage.xaml]
+[C:/Users/elyza/addpresataas/groupmate/CreateCodePage.xaml]
 build_metadata.AdditionalFiles.GenKind = Xaml
 build_metadata.AdditionalFiles.ManifestResourceName = groupmate.CreateCodePage.xaml
 build_metadata.AdditionalFiles.TargetPath = CreateCodePage.xaml
 build_metadata.AdditionalFiles.RelativePath = CreateCodePage.xaml
 
-[C:/Users/dizon/source/repos/Addpresataas/groupmate/DeadlinePage.xaml]
+[C:/Users/elyza/addpresataas/groupmate/DeadlinePage.xaml]
 build_metadata.AdditionalFiles.GenKind = Xaml
 build_metadata.AdditionalFiles.ManifestResourceName = groupmate.DeadlinePage.xaml
 build_metadata.AdditionalFiles.TargetPath = DeadlinePage.xaml
 build_metadata.AdditionalFiles.RelativePath = DeadlinePage.xaml
 
-[C:/Users/dizon/source/repos/Addpresataas/groupmate/EditProfile.xaml]
+[C:/Users/elyza/addpresataas/groupmate/EditProfile.xaml]
 build_metadata.AdditionalFiles.GenKind = Xaml
 build_metadata.AdditionalFiles.ManifestResourceName = groupmate.EditProfile.xaml
 build_metadata.AdditionalFiles.TargetPath = EditProfile.xaml
 build_metadata.AdditionalFiles.RelativePath = EditProfile.xaml
 
-[C:/Users/dizon/source/repos/Addpresataas/groupmate/ForgotPasswordPage.xaml]
+[C:/Users/elyza/addpresataas/groupmate/ForgotPasswordPage.xaml]
 build_metadata.AdditionalFiles.GenKind = Xaml
 build_metadata.AdditionalFiles.ManifestResourceName = groupmate.ForgotPasswordPage.xaml
 build_metadata.AdditionalFiles.TargetPath = ForgotPasswordPage.xaml
 build_metadata.AdditionalFiles.RelativePath = ForgotPasswordPage.xaml
 
-[C:/Users/dizon/source/repos/Addpresataas/groupmate/GettingStartedPage.xaml]
+[C:/Users/elyza/addpresataas/groupmate/GettingStartedPage.xaml]
 build_metadata.AdditionalFiles.GenKind = Xaml
 build_metadata.AdditionalFiles.ManifestResourceName = groupmate.GettingStartedPage.xaml
 build_metadata.AdditionalFiles.TargetPath = GettingStartedPage.xaml
 build_metadata.AdditionalFiles.RelativePath = GettingStartedPage.xaml
 
-[C:/Users/dizon/source/repos/Addpresataas/groupmate/GroupInfoPage.xaml]
+[C:/Users/elyza/addpresataas/groupmate/GroupInfoPage.xaml]
 build_metadata.AdditionalFiles.GenKind = Xaml
 build_metadata.AdditionalFiles.ManifestResourceName = groupmate.GroupInfoPage.xaml
 build_metadata.AdditionalFiles.TargetPath = GroupInfoPage.xaml
 build_metadata.AdditionalFiles.RelativePath = GroupInfoPage.xaml
 
-[C:/Users/dizon/source/repos/Addpresataas/groupmate/HelpSupportPage.xaml]
+[C:/Users/elyza/addpresataas/groupmate/HelpSupportPage.xaml]
 build_metadata.AdditionalFiles.GenKind = Xaml
 build_metadata.AdditionalFiles.ManifestResourceName = groupmate.HelpSupportPage.xaml
 build_metadata.AdditionalFiles.TargetPath = HelpSupportPage.xaml
 build_metadata.AdditionalFiles.RelativePath = HelpSupportPage.xaml
 
-[C:/Users/dizon/source/repos/Addpresataas/groupmate/HomePage.xaml]
+[C:/Users/elyza/addpresataas/groupmate/HomePage.xaml]
 build_metadata.AdditionalFiles.GenKind = Xaml
 build_metadata.AdditionalFiles.ManifestResourceName = groupmate.HomePage.xaml
 build_metadata.AdditionalFiles.TargetPath = HomePage.xaml
 build_metadata.AdditionalFiles.RelativePath = HomePage.xaml
 
-[C:/Users/dizon/source/repos/Addpresataas/groupmate/JoinProjectPage.xaml]
+[C:/Users/elyza/addpresataas/groupmate/JoinProjectPage.xaml]
 build_metadata.AdditionalFiles.GenKind = Xaml
 build_metadata.AdditionalFiles.ManifestResourceName = groupmate.JoinProjectPage.xaml
 build_metadata.AdditionalFiles.TargetPath = JoinProjectPage.xaml
 build_metadata.AdditionalFiles.RelativePath = JoinProjectPage.xaml
 
-[C:/Users/dizon/source/repos/Addpresataas/groupmate/LoginPage.xaml]
+[C:/Users/elyza/addpresataas/groupmate/LoginPage.xaml]
 build_metadata.AdditionalFiles.GenKind = Xaml
 build_metadata.AdditionalFiles.ManifestResourceName = groupmate.LoginPage.xaml
 build_metadata.AdditionalFiles.TargetPath = LoginPage.xaml
 build_metadata.AdditionalFiles.RelativePath = LoginPage.xaml
 
-[C:/Users/dizon/source/repos/Addpresataas/groupmate/MainPage.xaml]
+[C:/Users/elyza/addpresataas/groupmate/MainPage.xaml]
 build_metadata.AdditionalFiles.GenKind = Xaml
 build_metadata.AdditionalFiles.ManifestResourceName = groupmate.MainPage.xaml
 build_metadata.AdditionalFiles.TargetPath = MainPage.xaml
 build_metadata.AdditionalFiles.RelativePath = MainPage.xaml
 
-[C:/Users/dizon/source/repos/Addpresataas/groupmate/NewPasswordPage.xaml]
+[C:/Users/elyza/addpresataas/groupmate/NewPasswordPage.xaml]
 build_metadata.AdditionalFiles.GenKind = Xaml
 build_metadata.AdditionalFiles.ManifestResourceName = groupmate.NewPasswordPage.xaml
 build_metadata.AdditionalFiles.TargetPath = NewPasswordPage.xaml
 build_metadata.AdditionalFiles.RelativePath = NewPasswordPage.xaml
 
-[C:/Users/dizon/source/repos/Addpresataas/groupmate/Notification.xaml]
+[C:/Users/elyza/addpresataas/groupmate/Notification.xaml]
 build_metadata.AdditionalFiles.GenKind = Xaml
 build_metadata.AdditionalFiles.ManifestResourceName = groupmate.Notification.xaml
 build_metadata.AdditionalFiles.TargetPath = Notification.xaml
 build_metadata.AdditionalFiles.RelativePath = Notification.xaml
 
-[C:/Users/dizon/source/repos/Addpresataas/groupmate/NotificationPage.xaml]
+[C:/Users/elyza/addpresataas/groupmate/NotificationPage.xaml]
 build_metadata.AdditionalFiles.GenKind = Xaml
 build_metadata.AdditionalFiles.ManifestResourceName = groupmate.NotificationPage.xaml
 build_metadata.AdditionalFiles.TargetPath = NotificationPage.xaml
 build_metadata.AdditionalFiles.RelativePath = NotificationPage.xaml
 
-[C:/Users/dizon/source/repos/Addpresataas/groupmate/OtpVerificationPage.xaml]
+[C:/Users/elyza/addpresataas/groupmate/OtpVerificationPage.xaml]
 build_metadata.AdditionalFiles.GenKind = Xaml
 build_metadata.AdditionalFiles.ManifestResourceName = groupmate.OtpVerificationPage.xaml
 build_metadata.AdditionalFiles.TargetPath = OtpVerificationPage.xaml
 build_metadata.AdditionalFiles.RelativePath = OtpVerificationPage.xaml
 
-[C:/Users/dizon/source/repos/Addpresataas/groupmate/OtpVerificationPagePass.xaml]
+[C:/Users/elyza/addpresataas/groupmate/OtpVerificationPagePass.xaml]
 build_metadata.AdditionalFiles.GenKind = Xaml
 build_metadata.AdditionalFiles.ManifestResourceName = groupmate.OtpVerificationPagePass.xaml
 build_metadata.AdditionalFiles.TargetPath = OtpVerificationPagePass.xaml
 build_metadata.AdditionalFiles.RelativePath = OtpVerificationPagePass.xaml
 
-[C:/Users/dizon/source/repos/Addpresataas/groupmate/ProfilePage.xaml]
+[C:/Users/elyza/addpresataas/groupmate/ProfilePage.xaml]
 build_metadata.AdditionalFiles.GenKind = Xaml
 build_metadata.AdditionalFiles.ManifestResourceName = groupmate.ProfilePage.xaml
 build_metadata.AdditionalFiles.TargetPath = ProfilePage.xaml
 build_metadata.AdditionalFiles.RelativePath = ProfilePage.xaml
 
-[C:/Users/dizon/source/repos/Addpresataas/groupmate/Resources/Styles/Colors.xaml]
+[C:/Users/elyza/addpresataas/groupmate/Resources/Styles/Colors.xaml]
 build_metadata.AdditionalFiles.GenKind = Xaml
 build_metadata.AdditionalFiles.ManifestResourceName = groupmate.Resources.Styles.Colors.xaml
 build_metadata.AdditionalFiles.TargetPath = Resources\Styles\Colors.xaml
 build_metadata.AdditionalFiles.RelativePath = Resources\Styles\Colors.xaml
 
-[C:/Users/dizon/source/repos/Addpresataas/groupmate/Resources/Styles/Styles.xaml]
+[C:/Users/elyza/addpresataas/groupmate/Resources/Styles/Styles.xaml]
 build_metadata.AdditionalFiles.GenKind = Xaml
 build_metadata.AdditionalFiles.ManifestResourceName = groupmate.Resources.Styles.Styles.xaml
 build_metadata.AdditionalFiles.TargetPath = Resources\Styles\Styles.xaml
 build_metadata.AdditionalFiles.RelativePath = Resources\Styles\Styles.xaml
 
-[C:/Users/dizon/source/repos/Addpresataas/groupmate/SignupPage.xaml]
+[C:/Users/elyza/addpresataas/groupmate/SignupPage.xaml]
 build_metadata.AdditionalFiles.GenKind = Xaml
 build_metadata.AdditionalFiles.ManifestResourceName = groupmate.SignupPage.xaml
 build_metadata.AdditionalFiles.TargetPath = SignupPage.xaml
 build_metadata.AdditionalFiles.RelativePath = SignupPage.xaml
 
-[C:/Users/dizon/source/repos/Addpresataas/groupmate/SplashPage.xaml]
+[C:/Users/elyza/addpresataas/groupmate/SplashPage.xaml]
 build_metadata.AdditionalFiles.GenKind = Xaml
 build_metadata.AdditionalFiles.ManifestResourceName = groupmate.SplashPage.xaml
 build_metadata.AdditionalFiles.TargetPath = SplashPage.xaml
 build_metadata.AdditionalFiles.RelativePath = SplashPage.xaml
 
-[C:/Users/dizon/source/repos/Addpresataas/groupmate/ViewTasksPage.xaml]
+[C:/Users/elyza/addpresataas/groupmate/ViewTasksPage.xaml]
 build_metadata.AdditionalFiles.GenKind = Xaml
 build_metadata.AdditionalFiles.ManifestResourceName = groupmate.ViewTasksPage.xaml
 build_metadata.AdditionalFiles.TargetPath = ViewTasksPage.xaml
