@@ -162,5 +162,15 @@
     "C:\\Users\\elyza\\.nuget\\packages\\microsoft.maccatalyst.ref.net9.0_26.0\\26.0.9769\\microsoft.maccatalyst.ref.net9.0_26.0.26.0.9769.nupkg.sha512",
     "C:\\Users\\elyza\\.nuget\\packages\\microsoft.windows.sdk.net.ref\\10.0.19041.57\\microsoft.windows.sdk.net.ref.10.0.19041.57.nupkg.sha512"
   ],
-  "logs": []
+  "logs": [
+    {
+      "code": "Undefined",
+      "level": "Warning",
+      "message": "Problem reading the cache file C:\\Users\\elyza\\addpresataas\\groupmate\\obj\\project.nuget.cache : '<' is an invalid start of a property name. Expected a '\"'. Path: $ | LineNumber: 2 | BytePositionInLine: 0.",
+      "projectPath": "C:\\Users\\elyza\\addpresataas\\groupmate\\groupmate.csproj",
+      "warningLevel": 1,
+      "filePath": "C:\\Users\\elyza\\addpresataas\\groupmate\\groupmate.csproj",
+      "targetGraphs": []
+    }
+  ]
 }

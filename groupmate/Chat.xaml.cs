@@ -3,6 +3,7 @@ using Microsoft.Maui.Controls;
 using Firebase.Database;
 using Firebase.Database.Query;
 using Microsoft.Maui.Storage;
+using System.Linq;
 
 namespace groupmate;
 
@@ -15,17 +16,28 @@ public partial class Chat : ContentPage
         });
 
     public ObservableCollection<Message> Messages { get; set; } = new ObservableCollection<Message>();
-
-    private string _myRealName = "Loading...";
+    private string _currentGroupName;
+    private string _myEmail;
+    private string _myRealName;
 
     public Chat(string groupName)
     {
         InitializeComponent();
 
+        _currentGroupName = groupName;
         GroupTitleLabel.Text = groupName;
+
+        _myEmail = Preferences.Get("UserEmail", "");
+
         MessagesList.ItemsSource = Messages;
 
         LoadCurrentUser();
+    }
+
+    protected override async void OnAppearing()
+    {
+        base.OnAppearing();
+        await LoadMessageHistory();
     }
 
     public class User { public string FirstName { get; set; } }
@@ -34,35 +46,64 @@ public partial class Chat : ContentPage
     {
         public string Text { get; set; }
         public string SenderName { get; set; }
+        public string SenderEmail { get; set; }
+
         public bool IsMe { get; set; }
 
         public LayoutOptions Alignment => IsMe ? LayoutOptions.End : LayoutOptions.Start;
         public Color BubbleColor => IsMe ? Color.FromArgb("#8B37CC") : Colors.White;
         public Color TextColor => IsMe ? Colors.White : Color.FromArgb("#3D0066");
-
         public bool IsNotMe => !IsMe;
     }
+
 
     private async void LoadCurrentUser()
     {
         string userKey = Preferences.Get("UserKey", "");
-        if (string.IsNullOrEmpty(userKey)) return;
+        if (!string.IsNullOrEmpty(userKey))
+        {
+            try
+            {
+                var user = await fbc.Child("Users").Child(userKey).OnceSingleAsync<User>();
+                if (user != null) _myRealName = user.FirstName;
+            }
+            catch { _myRealName = "Me"; }
+        }
+    }
 
+    private async Task LoadMessageHistory()
+    {
         try
         {
-            var user = await fbc.Child("Users").Child(userKey).OnceSingleAsync<User>();
-            if (user != null)
+            var collection = await fbc.Child("Chats")
+                                      .Child(_currentGroupName)
+                                      .OnceAsync<Message>();
+
+            Messages.Clear();
+
+            foreach (var item in collection)
             {
-                _myRealName = user.FirstName;
+                var msg = item.Object;
+
+                msg.IsMe = (msg.SenderEmail == _myEmail);
+
+                Messages.Add(msg);
+            }
+
+            if (Messages.Count > 0)
+            {
+                MainThread.BeginInvokeOnMainThread(() =>
+                {
+                    MessagesList.ScrollTo(Messages.Count - 1, position: ScrollToPosition.End, animate: false);
+                });
             }
         }
         catch
         {
-            _myRealName = "Unknown";
         }
     }
 
-    private void OnSendClicked(object sender, EventArgs e)
+    private async void OnSendClicked(object sender, EventArgs e)
     {
         string text = MessageEntry.Text;
 
@@ -71,7 +112,8 @@ public partial class Chat : ContentPage
         var newMessage = new Message
         {
             Text = text,
-            SenderName = _myRealName, 
+            SenderName = _myRealName ?? "Member",
+            SenderEmail = _myEmail,
             IsMe = true
         };
 
@@ -80,10 +122,22 @@ public partial class Chat : ContentPage
 
         MainThread.BeginInvokeOnMainThread(async () =>
         {
-            await Task.Delay(100);
+            await Task.Delay(50);
             MessagesList.ScrollTo(Messages.Count - 1, position: ScrollToPosition.End, animate: true);
         });
+
+        try
+        {
+            await fbc.Child("Chats")
+                     .Child(_currentGroupName)
+                     .PostAsync(newMessage);
+        }
+        catch
+        {
+            await DisplayAlert("Error", "Failed to send", "OK");
+        }
     }
+
 
     private void OnBackClicked(object sender, EventArgs e)
     {
