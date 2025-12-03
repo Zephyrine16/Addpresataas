@@ -40,6 +40,7 @@ public partial class Chat : ContentPage
         if (IsConnected()) await LoadMessageHistory();
     }
 
+
     public class User { public string FirstName { get; set; } }
     public class Message
     {
@@ -63,16 +64,18 @@ public partial class Chat : ContentPage
         return true;
     }
 
-    private async void OnMessageDoubleTapped(object sender, TappedEventArgs e)
+    private async void OnMessageTapped(object sender, TappedEventArgs e)
     {
         var message = e.Parameter as Message;
-        if (message == null) return;
 
-        string action = await DisplayActionSheet("Message Options", "Cancel", null, "Add to Task?");
-
-        if (action == "Create Task from this")
+        if (message != null)
         {
-            Application.Current.MainPage = new AddTask(_currentGroupName, message.Text);
+            string action = await DisplayActionSheet("Options", "Cancel", null, "Add to Task?");
+
+            if (action == "Add to Task?")
+            {
+                Application.Current.MainPage = new AddTask(_currentGroupName, message.Text);
+            }
         }
     }
 

@@ -45,7 +45,6 @@ public partial class AddTask : ContentPage
     public class Project { public string Name { get; set; } }
     public class Member { public string FullName { get; set; } public string Email { get; set; } }
     public class User { public string FirstName { get; set; } public string LastName { get; set; } }
-
     public class TaskItem
     {
         public string Title { get; set; }
@@ -54,14 +53,7 @@ public partial class AddTask : ContentPage
         public bool IsCompleted { get; set; }
         public string ProjectName { get; set; }
     }
-
-    public class NotificationItem
-    {
-        public string Title { get; set; }
-        public string Description { get; set; }
-        public string Time { get; set; }
-        public string TargetEmail { get; set; }
-    }
+    public class NotificationItem { public string Title { get; set; } public string Description { get; set; } public string Time { get; set; } public string TargetEmail { get; set; } }
 
     private bool IsConnected()
     {
@@ -100,7 +92,6 @@ public partial class AddTask : ContentPage
 
                 MemberPicker.Items.Clear();
                 _membersData.Clear();
-
                 MemberPicker.Items.Add("Assign Task to Me");
 
                 if (memberList.Count > 0)
@@ -140,10 +131,7 @@ public partial class AddTask : ContentPage
 
         if (MemberPicker.IsEnabled && MemberPicker.SelectedIndex != -1)
         {
-            if (selectedOption == "Assign Task to Me")
-            {
-                finalName = _currentUserName;
-            }
+            if (selectedOption == "Assign Task to Me") finalName = _currentUserName;
             else
             {
                 finalName = selectedOption;
@@ -154,7 +142,7 @@ public partial class AddTask : ContentPage
 
         if (string.IsNullOrWhiteSpace(taskName))
         {
-            await DisplayAlert("Error", "Please enter a task name", "OK");
+            await DisplayAlert("Error", "Enter task name", "OK");
             return;
         }
 
@@ -188,14 +176,8 @@ public partial class AddTask : ContentPage
             await DisplayAlert("Success", "Task Added!", "OK");
             Application.Current.MainPage = new ViewTasksPage(_currentProjectName);
         }
-        catch (Exception ex)
-        {
-            await DisplayAlert("Error", "Failed to save: " + ex.Message, "OK");
-        }
+        catch (Exception ex) { await DisplayAlert("Error", "Failed: " + ex.Message, "OK"); }
     }
 
-    private void OnBackClicked(object sender, EventArgs e)
-    {
-        Application.Current.MainPage = new ViewTasksPage(_currentProjectName);
-    }
+    private void OnBackClicked(object sender, EventArgs e) => Application.Current.MainPage = new ViewTasksPage(_currentProjectName);
 }

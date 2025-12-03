@@ -18,7 +18,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("groupmate")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0+5cf02d5a22379ea69cb7934b8cb616ab55faedba")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0+0e76b7f33afed63658cf1403bd70778b700fdeaa")]
 [assembly: System.Reflection.AssemblyProductAttribute("groupmate")]
 [assembly: System.Reflection.AssemblyTitleAttribute("groupmate")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

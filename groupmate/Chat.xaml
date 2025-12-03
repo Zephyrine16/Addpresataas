@@ -54,7 +54,7 @@
                                 <Border.GestureRecognizers>
                                     <TapGestureRecognizer 
                                         NumberOfTapsRequired="2"
-                                        Tapped="OnMessageDoubleTapped"
+                                        Tapped="OnMessageTapped"
                                         CommandParameter="{Binding .}"/>
                                 </Border.GestureRecognizers>
 
