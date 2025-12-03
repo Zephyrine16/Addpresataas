@@ -1,4 +1,3 @@
-// Add this using for the TintColor behavior to work
 using CommunityToolkit.Maui.Behaviors;
 
 namespace groupmate;
@@ -15,7 +14,6 @@ public partial class AddProjectPage : ContentPage
         Application.Current.MainPage = new HomePage();
     }
 
-    // Removed OnHomeClicked as it is not in the design
 
     private async void OnNextClicked(object sender, EventArgs e)
     {

@@ -2,6 +2,7 @@ using Firebase.Database;
 using Firebase.Database.Query;
 using Microsoft.Maui.Storage;
 using Microsoft.Maui.Networking;
+using Microsoft.Maui.ApplicationModel;
 
 namespace groupmate;
 
@@ -44,26 +45,77 @@ public partial class EditProfile : ContentPage
 
     private async void OnUploadClicked(object sender, EventArgs e)
     {
+        var status = await Permissions.CheckStatusAsync<Permissions.Photos>();
+
+        if (status != PermissionStatus.Granted)
+        {
+            status = await Permissions.RequestAsync<Permissions.Photos>();
+        }
+
+        if (status != PermissionStatus.Granted)
+        {
+            await DisplayAlert("Permission Denied", "Cannot access photos.", "OK");
+            return;
+        }
+
         try
         {
             var photo = await MediaPicker.Default.PickPhotoAsync();
-            if (photo != null)
+            await ProcessPhoto(photo);
+        }
+        catch { await DisplayAlert("Error", "Could not pick photo.", "OK"); }
+    }
+
+    private async void OnCameraClicked(object sender, EventArgs e)
+    {
+        var status = await Permissions.CheckStatusAsync<Permissions.Camera>();
+
+        if (status != PermissionStatus.Granted)
+        {
+            status = await Permissions.RequestAsync<Permissions.Camera>();
+        }
+
+        if (status != PermissionStatus.Granted)
+        {
+            await DisplayAlert("Permission Denied", "Cannot access camera.", "OK");
+            return;
+        }
+
+        try
+        {
+            if (MediaPicker.Default.IsCaptureSupported)
             {
-                ResetBorders();
-                using Stream sourceStream = await photo.OpenReadAsync();
-                using MemoryStream memoryStream = new MemoryStream();
-                await sourceStream.CopyToAsync(memoryStream);
-                byte[] imageBytes = memoryStream.ToArray();
-                _imageToSave = Convert.ToBase64String(imageBytes);
-                await DisplayAlert("Selected", "Photo selected!", "OK");
+                var photo = await MediaPicker.Default.CapturePhotoAsync();
+                await ProcessPhoto(photo);
+            }
+            else
+            {
+                await DisplayAlert("Error", "Camera not supported.", "OK");
             }
         }
-        catch { await DisplayAlert("Error", "Permission denied.", "OK"); }
+        catch { await DisplayAlert("Error", "Could not capture photo.", "OK"); }
+    }
+
+    private async Task ProcessPhoto(FileResult photo)
+    {
+        if (photo != null)
+        {
+            ResetBorders();
+
+            using Stream sourceStream = await photo.OpenReadAsync();
+            using MemoryStream memoryStream = new MemoryStream();
+            await sourceStream.CopyToAsync(memoryStream);
+            byte[] imageBytes = memoryStream.ToArray();
+
+            _imageToSave = Convert.ToBase64String(imageBytes);
+
+            await DisplayAlert("Selected", "Photo selected successfully!", "OK");
+        }
     }
 
     private async void OnSaveClicked(object sender, EventArgs e)
     {
-        if (!IsConnected()) return; 
+        if (!IsConnected()) return;
 
         string userKey = Preferences.Get("UserKey", "");
         if (string.IsNullOrEmpty(userKey)) return;

@@ -3,6 +3,7 @@ using Microsoft.Maui.Controls;
 using Firebase.Database;
 using Firebase.Database.Query;
 using Microsoft.Maui.Storage;
+using Microsoft.Maui.Networking;
 using System.Linq;
 
 namespace groupmate;
@@ -16,6 +17,7 @@ public partial class Chat : ContentPage
         });
 
     public ObservableCollection<Message> Messages { get; set; } = new ObservableCollection<Message>();
+
     private string _currentGroupName;
     private string _myEmail;
     private string _myRealName;
@@ -23,90 +25,61 @@ public partial class Chat : ContentPage
     public Chat(string groupName)
     {
         InitializeComponent();
-
         _currentGroupName = groupName;
         GroupTitleLabel.Text = groupName;
-
         _myEmail = Preferences.Get("UserEmail", "");
 
         MessagesList.ItemsSource = Messages;
 
-        LoadCurrentUser();
+        if (IsConnected()) LoadCurrentUser();
     }
 
     protected override async void OnAppearing()
     {
         base.OnAppearing();
-        await LoadMessageHistory();
+        if (IsConnected()) await LoadMessageHistory();
     }
 
     public class User { public string FirstName { get; set; } }
-
     public class Message
     {
         public string Text { get; set; }
         public string SenderName { get; set; }
         public string SenderEmail { get; set; }
-
         public bool IsMe { get; set; }
-
         public LayoutOptions Alignment => IsMe ? LayoutOptions.End : LayoutOptions.Start;
         public Color BubbleColor => IsMe ? Color.FromArgb("#8B37CC") : Colors.White;
         public Color TextColor => IsMe ? Colors.White : Color.FromArgb("#3D0066");
         public bool IsNotMe => !IsMe;
     }
 
-
-    private async void LoadCurrentUser()
+    private bool IsConnected()
     {
-        string userKey = Preferences.Get("UserKey", "");
-        if (!string.IsNullOrEmpty(userKey))
+        if (Connectivity.NetworkAccess != NetworkAccess.Internet)
         {
-            try
-            {
-                var user = await fbc.Child("Users").Child(userKey).OnceSingleAsync<User>();
-                if (user != null) _myRealName = user.FirstName;
-            }
-            catch { _myRealName = "Me"; }
+            DisplayAlert("No Internet", "Check connection.", "OK");
+            return false;
         }
+        return true;
     }
 
-    private async Task LoadMessageHistory()
+    private async void OnMessageDoubleTapped(object sender, TappedEventArgs e)
     {
-        try
+        var message = e.Parameter as Message;
+        if (message == null) return;
+
+        string action = await DisplayActionSheet("Message Options", "Cancel", null, "Add to Task?");
+
+        if (action == "Create Task from this")
         {
-            var collection = await fbc.Child("Chats")
-                                      .Child(_currentGroupName)
-                                      .OnceAsync<Message>();
-
-            Messages.Clear();
-
-            foreach (var item in collection)
-            {
-                var msg = item.Object;
-
-                msg.IsMe = (msg.SenderEmail == _myEmail);
-
-                Messages.Add(msg);
-            }
-
-            if (Messages.Count > 0)
-            {
-                MainThread.BeginInvokeOnMainThread(() =>
-                {
-                    MessagesList.ScrollTo(Messages.Count - 1, position: ScrollToPosition.End, animate: false);
-                });
-            }
-        }
-        catch
-        {
+            Application.Current.MainPage = new AddTask(_currentGroupName, message.Text);
         }
     }
 
     private async void OnSendClicked(object sender, EventArgs e)
     {
+        if (!IsConnected()) return;
         string text = MessageEntry.Text;
-
         if (string.IsNullOrWhiteSpace(text)) return;
 
         var newMessage = new Message
@@ -128,24 +101,48 @@ public partial class Chat : ContentPage
 
         try
         {
-            await fbc.Child("Chats")
-                     .Child(_currentGroupName)
-                     .PostAsync(newMessage);
+            await fbc.Child("Chats").Child(_currentGroupName).PostAsync(newMessage);
         }
-        catch
+        catch { }
+    }
+
+    private async void LoadCurrentUser()
+    {
+        string userKey = Preferences.Get("UserKey", "");
+        if (!string.IsNullOrEmpty(userKey))
         {
-            await DisplayAlert("Error", "Failed to send", "OK");
+            try
+            {
+                var user = await fbc.Child("Users").Child(userKey).OnceSingleAsync<User>();
+                if (user != null) _myRealName = user.FirstName;
+            }
+            catch { _myRealName = "Me"; }
         }
     }
 
-
-    private void OnBackClicked(object sender, EventArgs e)
+    private async Task LoadMessageHistory()
     {
-        Application.Current.MainPage = new HomePage();
+        try
+        {
+            var collection = await fbc.Child("Chats").Child(_currentGroupName).OnceAsync<Message>();
+            Messages.Clear();
+            foreach (var item in collection)
+            {
+                var msg = item.Object;
+                msg.IsMe = (msg.SenderEmail == _myEmail);
+                Messages.Add(msg);
+            }
+            if (Messages.Count > 0)
+            {
+                MainThread.BeginInvokeOnMainThread(() =>
+                {
+                    MessagesList.ScrollTo(Messages.Count - 1, position: ScrollToPosition.End, animate: false);
+                });
+            }
+        }
+        catch { }
     }
 
-    private void OnInfoClicked(object sender, EventArgs e)
-    {
-        Application.Current.MainPage = new GroupInfoPage(GroupTitleLabel.Text);
-    }
+    private void OnBackClicked(object sender, EventArgs e) => Application.Current.MainPage = new HomePage();
+    private void OnInfoClicked(object sender, EventArgs e) => Application.Current.MainPage = new GroupInfoPage(GroupTitleLabel.Text);
 }

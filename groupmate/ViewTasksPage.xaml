@@ -61,34 +61,46 @@
             <CollectionView Grid.Row="1" x:Name="TaskList" Margin="20,0">
                 <CollectionView.ItemTemplate>
                     <DataTemplate>
-                        <Border BackgroundColor="#A63AFC"
-                                StrokeThickness="0"
-                                Padding="18"
-                                StrokeShape="RoundRectangle 15"
-                                Margin="0,0,0,14">
-                            <Grid ColumnDefinitions="*,Auto">
-                                <VerticalStackLayout>
-                                    <Label Text="{Binding Title}"
-                                           TextColor="White"
-                                           FontSize="18"
-                                           FontAttributes="Bold"/>
+                        <SwipeView>
+                            <SwipeView.RightItems>
+                                <SwipeItems>
+                                    <SwipeItem Text="Delete"
+                                               BackgroundColor="#FF3B30"
+                                               Invoked="OnDeleteTaskInvoked"
+                                               CommandParameter="{Binding .}"/>
+                                </SwipeItems>
+                            </SwipeView.RightItems>
 
-                                    <Label Text="{Binding AssignedTo}"
-                                           TextColor="#F4DFFF"
-                                           FontSize="14"/>
+                            <Border BackgroundColor="#A63AFC"
+                                    StrokeThickness="0"
+                                    Padding="18"
+                                    StrokeShape="RoundRectangle 15"
+                                    Margin="0,0,0,14">
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <VerticalStackLayout>
+                                        <Label Text="{Binding Title}"
+                                               TextColor="White"
+                                               FontSize="18"
+                                               FontAttributes="Bold"/>
 
-                                    <Label Text="{Binding Time}"
-                                           TextColor="White"
-                                           FontSize="14"
-                                           Margin="0,6,0,0"/>
-                                </VerticalStackLayout>
+                                        <Label Text="{Binding AssignedTo}"
+                                               TextColor="#F4DFFF"
+                                               FontSize="14"/>
 
-                                <CheckBox Grid.Column="1"
-                                          IsChecked="{Binding IsCompleted}"
-                                          VerticalOptions="Center"
-                                          Color="White"/>
-                            </Grid>
-                        </Border>
+                                        <Label Text="{Binding Time}"
+                                               TextColor="White"
+                                               FontSize="14"
+                                               Margin="0,6,0,0"/>
+                                    </VerticalStackLayout>
+
+                                    <CheckBox Grid.Column="1"
+                                              IsChecked="{Binding IsCompleted}"
+                                              VerticalOptions="Center"
+                                              Color="White"
+                                              CheckedChanged="OnTaskStatusChanged"/>
+                                </Grid>
+                            </Border>
+                        </SwipeView>
                     </DataTemplate>
                 </CollectionView.ItemTemplate>
 

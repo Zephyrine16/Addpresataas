@@ -33,6 +33,14 @@ public partial class CreateCodePage : ContentPage
         public DateTime Deadline { get; set; }
     }
 
+    public class Member
+    {
+        public string FullName { get; set; }
+        public string Email { get; set; }
+    }
+
+    public class User { public string FirstName { get; set; } public string LastName { get; set; } }
+
     private void GenerateRandomCode()
     {
         const string chars = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
@@ -53,10 +61,11 @@ public partial class CreateCodePage : ContentPage
 
     private async void OnDoneClicked(object sender, EventArgs e)
     {
-        if (!IsConnected()) return; 
+        if (!IsConnected()) return;
 
         string projectCode = GeneratedCodeEntry.Text;
         string userEmail = Preferences.Get("UserEmail", "Unknown");
+        string userKey = Preferences.Get("UserKey", "");
 
         try
         {
@@ -69,7 +78,26 @@ public partial class CreateCodePage : ContentPage
                 Deadline = _deadline
             };
 
-            await fbc.Child("Projects").PostAsync(newProject);
+            var result = await fbc.Child("Projects").PostAsync(newProject);
+            string newProjectKey = result.Key;
+
+            string creatorName = "Admin";
+            if (!string.IsNullOrEmpty(userKey))
+            {
+                var userObj = await fbc.Child("Users").Child(userKey).OnceSingleAsync<User>();
+                if (userObj != null) creatorName = $"{userObj.FirstName} {userObj.LastName}";
+            }
+
+            var adminMember = new Member
+            {
+                FullName = creatorName,
+                Email = userEmail
+            };
+
+            await fbc.Child("Projects")
+                     .Child(newProjectKey)
+                     .Child("Members")
+                     .PostAsync(adminMember);
 
             await DisplayAlert("Success", "Group Created!", "OK");
             Application.Current.MainPage = new HomePage();

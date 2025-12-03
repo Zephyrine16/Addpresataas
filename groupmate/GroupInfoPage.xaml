@@ -1,251 +1,132 @@
 <?xml version="1.0" encoding="utf-8" ?>
-
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-
              x:Class="groupmate.GroupInfoPage"
-
              BackgroundColor="#A63AFC"
-
              Title="Group Info">
 
-
-
     <ScrollView>
-
         <VerticalStackLayout Spacing="20" Padding="20">
 
-
-
-            <ImageButton Source="back.png" WidthRequest="25" HeightRequest="25" BackgroundColor="Transparent"  HorizontalOptions="Start" Clicked="OnBackClicked"/>
-
-
-
-            <Label x:Name="GroupNameLabel" 
-
-                   Text="Loading..."
-
-                   HorizontalOptions="Center"
-
-                   TextColor="White"
-
-                   FontSize="40"
-
-                   FontAttributes="Bold"
-
-                   Margin="0,30,0,10"/>
-
-
-
-            <HorizontalStackLayout Spacing="20" HorizontalOptions="Center">
-
-
-
-                <Border BackgroundColor="#C084F5"
-
-                        StrokeShape="RoundRectangle 20"
-
-                        Padding="15"
-
-                        WidthRequest="110"
-
-                        HeightRequest="110"
-
-                        StrokeThickness="0">
-
-                    <Border.GestureRecognizers>
-
-                        <TapGestureRecognizer Tapped="OnAddTaskTapped"/>
-
-                    </Border.GestureRecognizers>
-
-                    <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="5">
-
-                        <Image Source="book.png" HeightRequest="30"/>
-
-                        <Label Text="Add Task" TextColor="White" FontSize="12" FontAttributes="Bold" HorizontalOptions="Center"/>
-
-                    </VerticalStackLayout>
-
-                </Border>
-
-
-
-                <Border BackgroundColor="#C084F5"
-
-                        StrokeShape="RoundRectangle 20"
-
-                        Padding="15"
-
-                        WidthRequest="110"
-
-                        HeightRequest="110"
-
-                        StrokeThickness="0">
-
-
-
-                    <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="5">
-
-                        <Grid WidthRequest="50" HeightRequest="50">
-
-                            <GraphicsView x:Name="ProgressView"
-
-                                          WidthRequest="50"
-
-                                          HeightRequest="50"/>
-
-
-
-                            <Label x:Name="ProgressLabel" 
-
-                                   Text="0%" 
-
-                                   TextColor="White" 
-
-                                   FontAttributes="Bold" 
-
-                                   HorizontalOptions="Center" 
-
-                                   VerticalOptions="Center"
-
-                                   FontSize="13"/>
-
-                        </Grid>
-
-
-
-                        <Label Text="Progress" 
-
-                               TextColor="White" 
-
-                               FontSize="12"
-
-                               FontAttributes="Bold" 
-
-                               HorizontalOptions="Center"/>
-
-                    </VerticalStackLayout>
-
-                </Border>
-
-
-
-                <Border BackgroundColor="#C084F5"
-
-                        StrokeShape="RoundRectangle 20"
-
-                        Padding="15"
-
-                        WidthRequest="110"
-
-                        HeightRequest="110"
-
-                        StrokeThickness="0">
-
-                    <Border.GestureRecognizers>
-
-                        <TapGestureRecognizer Tapped="OnLeaveTapped"/>
-
-                    </Border.GestureRecognizers>
-
-                    <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="5">
-
-                        <Image Source="leave_icon.png" HeightRequest="30"/>
-
-                        <Label Text="Leave" TextColor="White" FontSize="12" FontAttributes="Bold" HorizontalOptions="Center"/>
-
-                    </VerticalStackLayout>
-
-                </Border>
-
-
-
-            </HorizontalStackLayout>
-
-
-
-            <Border BackgroundColor="#C084F5"
-
-                    StrokeShape="RoundRectangle 25"
-
-                    Padding="15"
-
-                    Margin="0,20,0,0"
-
-                    StrokeThickness="0">
-
-                <Label Text="Members"
-
-                       HorizontalOptions="Center"
-
-                       TextColor="White"
-
-                       FontSize="18"
-
-                       FontAttributes="Bold"/>
-
-            </Border>
-
-
-
-            <CollectionView x:Name="MembersList" HeightRequest="400">
-
-                <CollectionView.ItemTemplate>
-
-                    <DataTemplate>
-
-                        <VerticalStackLayout Padding="0,0,0,14">
-
-                            <Frame BackgroundColor="#8B37CC"
-
-                                   CornerRadius="15"
-
+            <Frame BackgroundColor="#8B37CC"
+                   CornerRadius="20"
+                   Padding="25"
+                   HasShadow="False">
+
+                <VerticalStackLayout Spacing="20">
+
+                    <ImageButton Source="back.png"
+                                 WidthRequest="30"
+                                 HeightRequest="30"
+                                 HorizontalOptions="Start"
+                                 BackgroundColor="Transparent"
+                                 Margin="-10,-10,0,0"
+                                 Clicked="OnBackClicked"/>
+
+                    <Label x:Name="GroupNameLabel"
+                           Text="Loading..."
+                           HorizontalOptions="Center"
+                           FontSize="40"
+                           FontAttributes="Bold"
+                           TextColor="White"/>
+
+                    <VerticalStackLayout Spacing="15">
+
+                        <HorizontalStackLayout Spacing="15" HorizontalOptions="Center">
+
+                            <Frame BackgroundColor="#C68BFF"
+                                   CornerRadius="20"
+                                   Padding="15"
                                    HasShadow="True"
-
-                                   Padding="0">
-
-                                <Frame BackgroundColor="#C68BFF"
-
-                                       CornerRadius="20"
-
-                                       Padding="15"
-
-                                       HasShadow="False"
-
-                                       Margin="8">
-
-                                    <Label Text="{Binding FullName}"
-
-                                           TextColor="White"
-
-                                           FontAttributes="Bold"
-
-                                           FontSize="16"/>
-
-                                </Frame>
-
+                                   WidthRequest="110"
+                                   HeightRequest="110">
+                                <Frame.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="OnAddTaskTapped"/>
+                                </Frame.GestureRecognizers>
+                                <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="5">
+                                    <Image Source="add_task_group_info.png" HeightRequest="30"/>
+                                    <Label Text="Add Task" FontAttributes="Bold" TextColor="White" HorizontalOptions="Center"/>
+                                </VerticalStackLayout>
                             </Frame>
 
+                            <Frame BackgroundColor="#C68BFF"
+                                   CornerRadius="20"
+                                   Padding="15"
+                                   HasShadow="True"
+                                   WidthRequest="110"
+                                   HeightRequest="110">
+                                <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="5">
+                                    <Grid WidthRequest="50" HeightRequest="50">
+                                        <GraphicsView x:Name="ProgressView" WidthRequest="50" HeightRequest="50"/>
+                                        <Label x:Name="ProgressLabel" Text="0%" TextColor="White" FontAttributes="Bold" HorizontalOptions="Center" VerticalOptions="Center" FontSize="14"/>
+                                    </Grid>
+                                    <Label Text="Progress" TextColor="White" FontSize="12" FontAttributes="Bold" HorizontalOptions="Center"/>
+                                </VerticalStackLayout>
+                            </Frame>
+
+                            <Frame x:Name="LeaveGroupButton"
+                                   BackgroundColor="#C68BFF"
+                                   CornerRadius="20"
+                                   Padding="15"
+                                   HasShadow="True"
+                                   WidthRequest="110"
+                                   HeightRequest="110">
+                                <Frame.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="OnLeaveTapped"/>
+                                </Frame.GestureRecognizers>
+                                <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="5">
+                                    <Image Source="leave_group_info.png" HeightRequest="30"/>
+                                    <Label Text="Leave" FontAttributes="Bold" TextColor="White" HorizontalOptions="Center"/>
+                                </VerticalStackLayout>
+                            </Frame>
+
+                            <Frame x:Name="DeleteGroupButton"
+                                   BackgroundColor="#FF4545"
+                                   CornerRadius="20"
+                                   Padding="15"
+                                   HasShadow="True"
+                                   WidthRequest="110"
+                                   HeightRequest="110"
+                                   IsVisible="False">
+                                <Frame.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="OnDeleteTapped"/>
+                                </Frame.GestureRecognizers>
+                                <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="5">
+                                    <Image Source="leave_group_info.png" HeightRequest="30"/>
+                                    <Label Text="Delete" FontAttributes="Bold" TextColor="White" HorizontalOptions="Center"/>
+                                </VerticalStackLayout>
+                            </Frame>
+
+                        </HorizontalStackLayout>
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+            </Frame>
+
+            <BoxView HeightRequest="20" BackgroundColor="#A63AFC"/>
+
+            <Frame BackgroundColor="#8B37CC" Padding="10" CornerRadius="15" Margin="15,0" HasShadow="True">
+                <Frame BackgroundColor="#C68BFF" CornerRadius="20" Padding="10" HasShadow="False" Margin="5">
+                    <Label Text="Members" HorizontalOptions="Center" TextColor="White" FontAttributes="Bold" FontSize="18"/>
+                </Frame>
+            </Frame>
+
+            <CollectionView x:Name="MembersList" HeightRequest="400" Margin="0,10,0,0">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <VerticalStackLayout Padding="0,0,0,14">
+                            <Frame BackgroundColor="#8B37CC" CornerRadius="15" HasShadow="True" Padding="0">
+                                <Frame BackgroundColor="#C68BFF" CornerRadius="20" Padding="15" HasShadow="False" Margin="8">
+                                    <Label Text="{Binding FullName}" TextColor="White" FontAttributes="Bold" FontSize="16"/>
+                                </Frame>
+                            </Frame>
                         </VerticalStackLayout>
-
                     </DataTemplate>
-
                 </CollectionView.ItemTemplate>
-
                 <CollectionView.EmptyView>
-
                     <Label Text="No members found." TextColor="#E8CAFF" HorizontalOptions="Center"/>
-
                 </CollectionView.EmptyView>
-
             </CollectionView>
 
-
-
         </VerticalStackLayout>
-
     </ScrollView>
-
 </ContentPage>

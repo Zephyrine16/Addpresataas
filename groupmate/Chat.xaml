@@ -14,12 +14,11 @@
               BackgroundColor="#8B37CC">
 
             <ImageButton Source="back.png" WidthRequest="30" BackgroundColor="Transparent" Clicked="OnBackClicked"/>
-            <Label x:Name="GroupTitleLabel" Grid.Column="1" Text="Group Name" HorizontalOptions="Center" VerticalOptions="Center" FontSize="28" TextColor="#E8CAFF" FontAttributes="Bold"/>
+            <Label x:Name="GroupTitleLabel" Grid.Column="1" Text="Loading..." HorizontalOptions="Center" VerticalOptions="Center" FontSize="28" TextColor="#E8CAFF" FontAttributes="Bold"/>
             <ImageButton Grid.Column="2" Source="info.png" WidthRequest="35" BackgroundColor="Transparent" Clicked="OnInfoClicked"/>
         </Grid>
 
         <Grid Grid.Row="1">
-
             <CollectionView x:Name="MessagesList" 
                             Margin="20,10"
                             VerticalOptions="End">
@@ -37,18 +36,28 @@
                                    TextColor="#5A2A82" 
                                    FontAttributes="Bold"
                                    Margin="5,0,5,0"
-                                   HorizontalOptions="{Binding Alignment}"/>
+                                   HorizontalOptions="{Binding Alignment}"
+                                   IsVisible="{Binding IsNotMe}"/>
 
                             <Border BackgroundColor="{Binding BubbleColor}" 
                                     StrokeThickness="0" 
                                     StrokeShape="RoundRectangle 15" 
                                     Padding="12,8" 
                                     HorizontalOptions="{Binding Alignment}">
+
                                 <Label Text="{Binding Text}" 
                                        TextColor="{Binding TextColor}" 
                                        FontSize="16" 
                                        LineBreakMode="WordWrap" 
                                        MaximumWidthRequest="250"/>
+
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer 
+                                        NumberOfTapsRequired="2"
+                                        Tapped="OnMessageDoubleTapped"
+                                        CommandParameter="{Binding .}"/>
+                                </Border.GestureRecognizers>
+
                             </Border>
 
                         </VerticalStackLayout>

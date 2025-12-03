@@ -5,6 +5,7 @@ using Microsoft.Maui.ApplicationModel.DataTransfer;
 using System.Collections.Generic;
 using System.Linq;
 using Microsoft.Maui.Networking;
+using System.Globalization; 
 
 namespace groupmate;
 
@@ -22,38 +23,44 @@ public partial class HomePage : ContentPage
     }
 
     public class User { public string SessionToken { get; set; } }
+
     public class Project
     {
         public string Name { get; set; }
         public string Code { get; set; }
         public string Color { get; set; }
+        public string CreatorEmail { get; set; }
+        public DateTime Deadline { get; set; } 
         public int Progress { get; set; }
     }
-    public class TaskItem { public string ProjectName { get; set; } public bool IsCompleted { get; set; } }
 
-    private bool IsConnected()
-    {
-        if (Connectivity.NetworkAccess != NetworkAccess.Internet)
-        {
-            DisplayAlert("No Internet", "You are offline. Data may be outdated.", "OK");
-            return false;
-        }
-        return true;
-    }
+    public class TaskItem { public string ProjectName { get; set; } public bool IsCompleted { get; set; } }
+    public class Member { public string Email { get; set; } }
 
     protected override async void OnAppearing()
     {
         base.OnAppearing();
         if (!IsConnected()) return;
 
+        LoadingOverlay.IsVisible = true;
         await CheckSessionValidity();
         await LoadProjects();
+        LoadingOverlay.IsVisible = false;
+    }
+
+    private async void OnRefreshing(object sender, EventArgs e)
+    {
+        if (IsConnected()) await LoadProjects();
+        ProjectsRefreshView.IsRefreshing = false;
     }
 
     private async Task LoadProjects()
     {
         try
         {
+            string myEmail = Preferences.Get("UserEmail", "");
+            if (string.IsNullOrEmpty(myEmail)) return;
+
             var projectData = await fbc.Child("Projects").OnceAsync<Project>();
             var taskData = await fbc.Child("Tasks").OnceAsync<TaskItem>();
             var allTasks = taskData.Select(t => t.Object).ToList();
@@ -63,19 +70,61 @@ public partial class HomePage : ContentPage
             foreach (var item in projectData)
             {
                 Project proj = item.Object;
-                var projectTasks = allTasks.Where(t => t.ProjectName == proj.Name).ToList();
+                string projectKey = item.Key;
 
-                int total = projectTasks.Count;
-                int completed = projectTasks.Count(t => t.IsCompleted);
-
-                if (total > 0)
+                if (proj.Deadline < DateTime.Now)
                 {
-                    double percentage = (double)completed / total * 100;
-                    proj.Progress = (int)Math.Round(percentage);
+                    await DeleteExpiredProject(projectKey, proj.Name);
+                    continue;
                 }
-                list.Add(proj);
+
+                bool shouldShow = false;
+
+                if (proj.CreatorEmail == myEmail) shouldShow = true;
+
+                if (!shouldShow)
+                {
+                    var members = await fbc.Child("Projects").Child(projectKey).Child("Members").OnceAsync<Member>();
+                    if (members.Any(m => m.Object.Email == myEmail)) shouldShow = true;
+                }
+
+                if (shouldShow)
+                {
+                    var projectTasks = allTasks.Where(t => t.ProjectName == proj.Name).ToList();
+                    int total = projectTasks.Count;
+                    int completed = projectTasks.Count(t => t.IsCompleted);
+
+                    if (total > 0)
+                        proj.Progress = (int)Math.Round((double)completed / total * 100);
+                    else
+                        proj.Progress = 0;
+
+                    list.Add(proj);
+                }
             }
             ProjectsList.ItemsSource = list;
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Error loading: {ex.Message}");
+        }
+    }
+
+    private async Task DeleteExpiredProject(string key, string name)
+    {
+        try
+        {
+            await fbc.Child("Projects").Child(key).DeleteAsync();
+
+            var allTasks = await fbc.Child("Tasks").OnceAsync<TaskItem>();
+            foreach (var task in allTasks)
+            {
+                if (task.Object.ProjectName == name)
+                {
+                    await fbc.Child("Tasks").Child(task.Key).DeleteAsync();
+                }
+            }
+            Console.WriteLine($"Expired project '{name}' was auto-deleted.");
         }
         catch { }
     }
@@ -83,8 +132,7 @@ public partial class HomePage : ContentPage
     private async void OnShareCodeTapped(object sender, TappedEventArgs e)
     {
         var label = sender as Label;
-        var gesture = label?.GestureRecognizers[0] as TapGestureRecognizer;
-        string code = gesture?.CommandParameter as string;
+        string code = ((TapGestureRecognizer)label.GestureRecognizers[0]).CommandParameter as string;
         if (!string.IsNullOrEmpty(code))
         {
             await Clipboard.Default.SetTextAsync(code);
@@ -95,16 +143,14 @@ public partial class HomePage : ContentPage
     private void OnChatButtonTapped(object sender, TappedEventArgs e)
     {
         var border = sender as Border;
-        var gesture = border?.GestureRecognizers[0] as TapGestureRecognizer;
-        string name = gesture?.CommandParameter as string;
+        string name = ((TapGestureRecognizer)border.GestureRecognizers[0]).CommandParameter as string;
         if (!string.IsNullOrEmpty(name)) Application.Current.MainPage = new Chat(name);
     }
 
     private void OnProjectCardTapped(object sender, TappedEventArgs e)
     {
         var border = sender as Border;
-        var gesture = border?.GestureRecognizers[0] as TapGestureRecognizer;
-        string name = gesture?.CommandParameter as string;
+        string name = ((TapGestureRecognizer)border.GestureRecognizers[0]).CommandParameter as string;
         if (!string.IsNullOrEmpty(name)) Application.Current.MainPage = new ViewTasksPage(name);
     }
 
@@ -113,9 +159,42 @@ public partial class HomePage : ContentPage
     private void OnAddProjectTapped(object sender, TappedEventArgs e) => Application.Current.MainPage = new AddProjectPage();
     private void OnJoinProjectTapped(object sender, TappedEventArgs e) => Application.Current.MainPage = new JoinProjectPage();
 
-    private async Task CheckSessionValidity()
+    private bool IsConnected()
     {
+        if (Connectivity.NetworkAccess != NetworkAccess.Internet)
+        {
+            DisplayAlert("No Internet", "You are offline.", "OK");
+            return false;
+        }
+        return true;
     }
 
-    private async Task ForceLogout() { Preferences.Clear(); Application.Current.MainPage = new LoginPage(); }
+    private async Task CheckSessionValidity()
+    {
+        string savedToken = Preferences.Get("SessionToken", "");
+        string userKey = Preferences.Get("UserKey", "");
+
+        if (string.IsNullOrEmpty(savedToken) || string.IsNullOrEmpty(userKey))
+        {
+            await ForceLogout();
+            return;
+        }
+
+        try
+        {
+            var serverUser = await fbc.Child("Users").Child(userKey).OnceSingleAsync<User>();
+            if (serverUser == null || serverUser.SessionToken != savedToken)
+            {
+                await DisplayAlert("Session Expired", "Please login again.", "OK");
+                await ForceLogout();
+            }
+        }
+        catch { }
+    }
+
+    private async Task ForceLogout()
+    {
+        Preferences.Clear();
+        Application.Current.MainPage = new LoginPage();
+    }
 }

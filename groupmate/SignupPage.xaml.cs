@@ -6,7 +6,7 @@ using MailKit;
 using MailKit.Net.Smtp;
 using MimeKit;
 using System.Linq;
-using Microsoft.Maui.Networking; // Required
+using Microsoft.Maui.Networking; 
 
 namespace groupmate;
 

@@ -1,103 +1,158 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
              x:Class="groupmate.JoinProjectPage"
-             BackgroundColor="#F4E6FF"
+             BackgroundColor="#F3E5F5"
              Title="Join Project">
+    <Grid RowDefinitions="Auto,*,Auto">
 
-    <Grid RowDefinitions="*,Auto">
+        <HorizontalStackLayout Grid.Row="0"
+                               HorizontalOptions="End"
+                               Spacing="10"
+                               Padding="0,15,15,0">
 
-        <ScrollView Grid.Row="0">
-            <VerticalStackLayout Padding="20" Spacing="20">
-
-                <HorizontalStackLayout Spacing="10" VerticalOptions="Start" HorizontalOptions="Start">
-                    <ImageButton Source="back.png"
-                                 HeightRequest="24"
-                                 WidthRequest="24"
-                                 BackgroundColor="Transparent"
-                                 Clicked="OnBackClicked"/>
-                    <Label Text="Join a Project"
-                           FontSize="30"
-                           FontAttributes="Bold"
-                           TextColor="#3D0066"
-                           VerticalOptions="Center"/>
+            <Border StrokeThickness="0" StrokeShape="RoundRectangle 20" HeightRequest="35" BackgroundColor="Transparent">
+                <Border.Background>
+                    <LinearGradientBrush EndPoint="1,0">
+                        <GradientStop Color="#AB47BC" Offset="0.0"/>
+                        <GradientStop Color="#7B1FA2" Offset="1.0"/>
+                    </LinearGradientBrush>
+                </Border.Background>
+                <HorizontalStackLayout Padding="10,0" Spacing="5" VerticalOptions="Center">
+                    <Label Text="Notification" TextColor="White" FontSize="12" FontAttributes="Bold" VerticalOptions="Center"/>
+                    <Image Source="notification.png" HeightRequest="18" VerticalOptions="Center"/>
                 </HorizontalStackLayout>
+            </Border>
 
-                <Image Source="niggers.png"
-                       HeightRequest="250"
+            <Border StrokeThickness="0" StrokeShape="RoundRectangle 20" HeightRequest="35" BackgroundColor="Transparent">
+                <Border.Background>
+                    <LinearGradientBrush EndPoint="1,0">
+                        <GradientStop Color="#AB47BC" Offset="0.0"/>
+                        <GradientStop Color="#7B1FA2" Offset="1.0"/>
+                    </LinearGradientBrush>
+                </Border.Background>
+                <HorizontalStackLayout Padding="10,0" Spacing="5" VerticalOptions="Center">
+                    <Label Text="Profile" TextColor="White" FontSize="12" FontAttributes="Bold" VerticalOptions="Center"/>
+                    <Image Source="profile.png" HeightRequest="18" VerticalOptions="Center"/>
+                </HorizontalStackLayout>
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnProfileClicked"/>
+                </Border.GestureRecognizers>
+            </Border>
+
+        </HorizontalStackLayout>
+
+
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Padding="25" Spacing="20" VerticalOptions="Center">
+
+                <Label Text="Join your Groupmate!"
+                       FontSize="28"
+                       FontAttributes="Bold"
+                       TextColor="#7B1FA2"
                        HorizontalOptions="Center"/>
 
-                <Label Text="Enter an invite code below to join an existing group"
+                <Image Source="join_image.png"
+                       HeightRequest="220"
+                       Aspect="AspectFit"
+                       HorizontalOptions="Center"/>
+
+                <Label Text="Join in. Stand tall. Succeed Together."
                        FontSize="14"
-                       TextColor="#3D0066"
-                       HorizontalOptions="Center"/>
+                       TextColor="#4A148C"
+                       HorizontalOptions="Center"
+                       FontAttributes="Bold"/>
+
+                <Label Text="Enter an invite below to join an existing group"
+                       FontSize="12"
+                       TextColor="#4A148C"
+                       HorizontalOptions="Center"
+                       Margin="0,10,0,0"/>
 
                 <Border Stroke="#B39DDB"
                         StrokeThickness="1.5"
-                        StrokeShape="RoundRectangle 25"
-                        HeightRequest="55"
                         BackgroundColor="White"
-                        Padding="15,0">
-                    <Entry x:Name="InviteCodeEntry"
-                           Placeholder="Enter code (e.g. A1B2C)"
-                           PlaceholderColor="Gray"
-                           BackgroundColor="Transparent"
-                           TextColor="Black"
-                           VerticalOptions="Center"
-                           HorizontalOptions="Fill"/>
+                        StrokeShape="RoundRectangle 30"
+                        HeightRequest="60"
+                        Padding="5"
+                        Margin="0,5,0,0">
+
+                    <Grid ColumnDefinitions="*, Auto">
+                        <Entry x:Name="InviteCodeEntry"
+                               Placeholder=""
+                               TextColor="Black"
+                               BackgroundColor="Transparent"
+                               FontSize="16"
+                               Margin="15,0,0,0"
+                               VerticalOptions="Center"/>
+
+                        <ImageButton Grid.Column="1"
+                                     Source="join_arrow.png" 
+                                     BackgroundColor="#9C27B0"
+                                     CornerRadius="25"
+                                     WidthRequest="50"
+                                     HeightRequest="50"
+                                     VerticalOptions="Center"
+                                     HorizontalOptions="End"
+                                     Margin="0,0,2,0"
+                                     Clicked="OnJoinClicked"/>
+                    </Grid>
                 </Border>
 
-                <Button Text="Join Group!"
-                        BackgroundColor="#C68BFF"
-                        TextColor="White"
-                        CornerRadius="20"
-                        HeightRequest="50"
-                        Clicked="OnJoinClicked"/>
             </VerticalStackLayout>
         </ScrollView>
 
-        <Border Grid.Row="1"
-                StrokeThickness="0"
-                HeightRequest="80"
-                StrokeShape="RoundRectangle 25"
-                Background="#E5D4FF"
-                Margin="100,0,100,20"
+
+        <Border Grid.Row="2"
+                Stroke="#7B1FA2"
+                StrokeThickness="1"
+                HeightRequest="70"
+                StrokeShape="RoundRectangle 35"
+                Background="White"
+                Margin="40,0,40,20"
                 HorizontalOptions="Fill"
-                VerticalOptions="End">
+                VerticalOptions="End"
+                Shadow="{Shadow Radius=10, Opacity=0.1}">
 
-            <HorizontalStackLayout HorizontalOptions="Center"
-                                   VerticalOptions="Center"
-                                   Spacing="60">
+            <Grid ColumnDefinitions="*,Auto,*">
 
-                <VerticalStackLayout Spacing="3" HorizontalOptions="Center">
+                <VerticalStackLayout Grid.Column="0" HorizontalOptions="Center" VerticalOptions="Center" Spacing="2">
                     <VerticalStackLayout.GestureRecognizers>
                         <TapGestureRecognizer Tapped="OnAddProjectTapped"/>
                     </VerticalStackLayout.GestureRecognizers>
 
-                    <Image Source="book.png" WidthRequest="25" HeightRequest="25"/>
-                    <Label Text="add project" FontSize="12" TextColor="#3D0066" HorizontalOptions="Center"/>
+                    <Image Source="book.png" WidthRequest="24" HeightRequest="24">
+                        <Image.Behaviors>
+                            <toolkit:IconTintColorBehavior TintColor="#7B1FA2"/>
+                        </Image.Behaviors>
+                    </Image>
+                    <Label Text="add project" FontSize="10" TextColor="#7B1FA2"/>
                 </VerticalStackLayout>
 
-                <Border WidthRequest="60"
-                        HeightRequest="60"
-                        Background="#7F00FF"
-                        StrokeThickness="0"
-                        StrokeShape="RoundRectangle 30"
-                        HorizontalOptions="Center">
+                <Grid Grid.Column="1" TranslationY="-20">
+                    <Border Stroke="#7B1FA2" StrokeThickness="1" BackgroundColor="White" StrokeShape="Ellipse" WidthRequest="55" HeightRequest="55" Padding="10">
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnHomeClicked"/>
+                        </Border.GestureRecognizers>
+                        <Image Source="home.png" Aspect="AspectFit">
+                            <Image.Behaviors>
+                                <toolkit:IconTintColorBehavior TintColor="#7B1FA2"/>
+                            </Image.Behaviors>
+                        </Image>
+                    </Border>
+                </Grid>
 
-                    <Border.GestureRecognizers>
-                        <TapGestureRecognizer Tapped="OnHomeClicked"/>
-                    </Border.GestureRecognizers>
-
-                    <Image Source="home.png" WidthRequest="30" HeightRequest="30" HorizontalOptions="Center" VerticalOptions="Center"/>
-                </Border>
-
-                <VerticalStackLayout Spacing="3" HorizontalOptions="Center">
-                    <Image Source="join_icon.png" WidthRequest="25" HeightRequest="25"/>
-                    <Label Text="join project" FontSize="12" TextColor="#3D0066" FontAttributes="Bold" HorizontalOptions="Center"/>
+                <VerticalStackLayout Grid.Column="2" HorizontalOptions="Center" VerticalOptions="Center" Spacing="2">
+                    <Image Source="searchproj.png" WidthRequest="24" HeightRequest="24">
+                        <Image.Behaviors>
+                            <toolkit:IconTintColorBehavior TintColor="#7B1FA2"/>
+                        </Image.Behaviors>
+                    </Image>
+                    <Label Text="join project" FontSize="10" TextColor="#7B1FA2" FontAttributes="Bold"/>
                 </VerticalStackLayout>
 
-            </HorizontalStackLayout>
+            </Grid>
         </Border>
 
     </Grid>

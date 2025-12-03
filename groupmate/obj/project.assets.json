@@ -36636,7 +36636,7 @@
       ]
     },
     "Microsoft.Maui.Controls.Build.Tasks/9.0.111": {
-      "sha512": "FxhAMzZYdefeba+OQnboIrxFknVHGxO7QNvDF2aLQ12zFOT+2yZDkWDg6XWihfQekEvpGQ5QNqGkprOo3edazQ==",
+      "sha512": "4s5drnlstylNE4fCtwvMZsV1RE4TmNygIkd2dsIN3kCsItrV1kKOnDU6voB+sYKeAWQplJL5eTqCcROD3xihLg==",
       "type": "package",
       "path": "microsoft.maui.controls.build.tasks/9.0.111",
       "files": [
@@ -37360,7 +37360,7 @@
       ]
     },
     "Microsoft.Maui.Resizetizer/9.0.111": {
-      "sha512": "lTbJwUAqLf/pgCC9syQTyIxLc55podi7jqOW/St3zuPtToQYoxNKDsqxQf/rHN71y4E8qATfjMb/YK9LftW5vA==",
+      "sha512": "wM9Y4fIk0MJ0bjvZ0weOOBwRzaMx7Zeub7G2T1m3yJ0YyYYb9vpIn3Wgtb4eFCIZAq6s91tigOj/WRdsrfcSxw==",
       "type": "package",
       "path": "microsoft.maui.resizetizer/9.0.111",
       "files": [
@@ -40559,24 +40559,24 @@
     ]
   },
   "packageFolders": {
-    "C:\\Users\\elyza\\.nuget\\packages\\": {},
+    "C:\\Users\\dizon\\.nuget\\packages\\": {},
     "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\elyza\\addpresataas\\groupmate\\groupmate.csproj",
+      "projectUniqueName": "C:\\Users\\dizon\\source\\repos\\Addpresataas\\groupmate\\groupmate.csproj",
       "projectName": "groupmate",
-      "projectPath": "C:\\Users\\elyza\\addpresataas\\groupmate\\groupmate.csproj",
-      "packagesPath": "C:\\Users\\elyza\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\elyza\\addpresataas\\groupmate\\obj\\",
+      "projectPath": "C:\\Users\\dizon\\source\\repos\\Addpresataas\\groupmate\\groupmate.csproj",
+      "packagesPath": "C:\\Users\\dizon\\.nuget\\packages\\",
+      "outputPath": "C:\\Users\\dizon\\source\\repos\\Addpresataas\\groupmate\\obj\\",
       "projectStyle": "PackageReference",
       "crossTargeting": true,
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
       ],
       "configFilePaths": [
-        "C:\\Users\\elyza\\AppData\\Roaming\\NuGet\\NuGet.Config",
+        "C:\\Users\\dizon\\AppData\\Roaming\\NuGet\\NuGet.Config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
       ],
@@ -40911,13 +40911,5 @@
         "#import": []
       }
     }
-  },
-  "logs": [
-    {
-      "code": "Undefined",
-      "level": "Warning",
-      "warningLevel": 1,
-      "message": "Problem reading the cache file C:\\Users\\elyza\\addpresataas\\groupmate\\obj\\project.nuget.cache : '<' is an invalid start of a property name. Expected a '\"'. Path: $ | LineNumber: 2 | BytePositionInLine: 0."
-    }
-  ]
+  }
 }

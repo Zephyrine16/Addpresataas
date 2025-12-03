@@ -3,6 +3,7 @@ using Firebase.Database.Query;
 using System.Collections.ObjectModel;
 using System.Linq;
 using Microsoft.Maui.Graphics;
+using Microsoft.Maui.Storage;
 
 namespace groupmate;
 
@@ -16,8 +17,7 @@ public partial class GroupInfoPage : ContentPage
 
     public ObservableCollection<Member> Members { get; set; } = new ObservableCollection<Member>();
     private string _currentProjectName;
-
-    // Required for the progress circle logic
+    private string _projectKey;
     private CircularDrawable _progressDrawable;
 
     public GroupInfoPage(string projectName)
@@ -26,7 +26,6 @@ public partial class GroupInfoPage : ContentPage
         _currentProjectName = projectName;
         GroupNameLabel.Text = projectName;
 
-        // Initialize Drawing
         _progressDrawable = new CircularDrawable();
         ProgressView.Drawable = _progressDrawable;
 
@@ -39,20 +38,34 @@ public partial class GroupInfoPage : ContentPage
         await LoadGroupData();
     }
 
-    // Models
     public class Member { public string FullName { get; set; } public string Email { get; set; } }
-    public class Project { public string Name { get; set; } }
+    public class Project { public string Name { get; set; } public string CreatorEmail { get; set; } }
     public class TaskItem { public string ProjectName { get; set; } public bool IsCompleted { get; set; } }
 
     private async Task LoadGroupData()
     {
         try
         {
+            string myEmail = Preferences.Get("UserEmail", "");
+
             var projects = await fbc.Child("Projects").OnceAsync<Project>();
             var targetProject = projects.FirstOrDefault(p => p.Object.Name == _currentProjectName);
 
             if (targetProject != null)
             {
+                _projectKey = targetProject.Key;
+
+                if (targetProject.Object.CreatorEmail == myEmail)
+                {
+                    DeleteGroupButton.IsVisible = true;
+                    LeaveGroupButton.IsVisible = false;
+                }
+                else
+                {
+                    DeleteGroupButton.IsVisible = false;
+                    LeaveGroupButton.IsVisible = true;
+                }
+
                 Members.Clear();
                 var memberList = await fbc.Child("Projects").Child(targetProject.Key).Child("Members").OnceAsync<Member>();
 
@@ -60,20 +73,17 @@ public partial class GroupInfoPage : ContentPage
                 {
                     foreach (var item in memberList) Members.Add(item.Object);
                 }
-                else
-                {
-                    Members.Add(new Member { FullName = "No members yet" });
-                }
+                else { Members.Add(new Member { FullName = "No members yet" }); }
 
                 var allTasks = await fbc.Child("Tasks").OnceAsync<TaskItem>();
                 var myTasks = allTasks.Where(t => t.Object.ProjectName == _currentProjectName).ToList();
 
-                int total = myTasks.Count;
-                int completed = myTasks.Count(t => t.Object.IsCompleted);
+                double total = (double)myTasks.Count;
+                double completed = (double)myTasks.Count(t => t.Object.IsCompleted);
 
                 if (total > 0)
                 {
-                    double percentage = (double)completed / total;
+                    double percentage = completed / total;
                     ProgressLabel.Text = $"{Math.Round(percentage * 100)}%";
                     _progressDrawable.Progress = percentage;
                     ProgressView.Invalidate();
@@ -89,12 +99,9 @@ public partial class GroupInfoPage : ContentPage
         catch { ProgressLabel.Text = "Err"; }
     }
 
-    // --- THIS IS THE FIX FOR YOUR BACK BUTTON ---
-    // Since your XAML uses an ImageButton with 'Clicked="OnBackClicked"', 
-    // this signature matches it perfectly.
+
     private void OnBackClicked(object sender, EventArgs e)
     {
-        // Go back to Chat Page
         Application.Current.MainPage = new Chat(_currentProjectName);
     }
 
@@ -105,37 +112,61 @@ public partial class GroupInfoPage : ContentPage
 
     private async void OnLeaveTapped(object sender, TappedEventArgs e)
     {
-        bool confirm = await DisplayAlert("Leave Group", "Are you sure?", "Yes", "No");
-        if (confirm)
+        bool confirm = await DisplayAlert("Leave", "Leave this group?", "Yes", "No");
+        if (!confirm) return;
+
+        try
         {
-            await DisplayAlert("Left", "You have left the group.", "OK");
+            string myEmail = Preferences.Get("UserEmail", "");
+
+            var members = await fbc.Child("Projects").Child(_projectKey).Child("Members").OnceAsync<Member>();
+            var myEntry = members.FirstOrDefault(m => m.Object.Email == myEmail);
+
+            if (myEntry != null)
+            {
+                await fbc.Child("Projects").Child(_projectKey).Child("Members").Child(myEntry.Key).DeleteAsync();
+                await DisplayAlert("Success", "You left the group.", "OK");
+                Application.Current.MainPage = new HomePage();
+            }
+        }
+        catch { await DisplayAlert("Error", "Failed to leave.", "OK"); }
+    }
+
+    private async void OnDeleteTapped(object sender, TappedEventArgs e)
+    {
+        bool confirm = await DisplayAlert("Delete", "Delete this group PERMANENTLY?", "Delete", "Cancel");
+        if (!confirm) return;
+
+        try
+        {
+            await fbc.Child("Projects").Child(_projectKey).DeleteAsync();
+
+            var allTasks = await fbc.Child("Tasks").OnceAsync<TaskItem>();
+            foreach (var t in allTasks)
+            {
+                if (t.Object.ProjectName == _currentProjectName)
+                    await fbc.Child("Tasks").Child(t.Key).DeleteAsync();
+            }
+
+            await DisplayAlert("Deleted", "Group deleted.", "OK");
             Application.Current.MainPage = new HomePage();
         }
+        catch { await DisplayAlert("Error", "Failed to delete.", "OK"); }
     }
 }
 
-// Drawing Class (Keep this)
 public class CircularDrawable : IDrawable
 {
     public double Progress { get; set; } = 0;
-
     public void Draw(ICanvas canvas, RectF dirtyRect)
     {
-        float size = 50;
-        float stroke = 5;
-        float offset = (float)dirtyRect.Width / 2 - (size / 2);
-
-        canvas.StrokeLineCap = LineCap.Round;
-        canvas.StrokeSize = stroke;
-
-        canvas.StrokeColor = Colors.White.WithAlpha(0.3f);
-        canvas.DrawEllipse(offset, offset, size, size);
-
+        float size = 50; float stroke = 5; float offset = (float)dirtyRect.Width / 2 - (size / 2);
+        canvas.StrokeLineCap = LineCap.Round; canvas.StrokeSize = stroke;
+        canvas.StrokeColor = Colors.White.WithAlpha(0.3f); canvas.DrawEllipse(offset, offset, size, size);
         if (Progress > 0)
         {
             canvas.StrokeColor = Colors.White;
-            float startAngle = 90;
-            float endAngle = startAngle - (float)(360 * Progress);
+            float startAngle = 90; float endAngle = startAngle - (float)(360 * Progress);
             canvas.DrawArc(offset, offset, size, size, startAngle, endAngle, true, false);
         }
     }

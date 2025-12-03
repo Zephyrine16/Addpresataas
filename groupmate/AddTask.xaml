@@ -73,6 +73,21 @@
                     </VerticalStackLayout>
 
                     <VerticalStackLayout Spacing="5">
+                        <Label Text="Pick date" TextColor="#9747FF" FontAttributes="Bold"/>
+                        <Border Stroke="#D1C4E9" StrokeThickness="1" BackgroundColor="#F3E5F5" HeightRequest="60">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="15"/>
+                            </Border.StrokeShape>
+
+                            <DatePicker x:Name="TaskDatePicker" 
+                                        TextColor="#9638E0" 
+                                        FontAttributes="Bold" 
+                                        BackgroundColor="Transparent" 
+                                        Margin="10,0"/>
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="5">
                         <Label Text="Pick time" TextColor="#9747FF" FontAttributes="Bold"/>
 
                         <Border Stroke="#D1C4E9" StrokeThickness="1" BackgroundColor="#F3E5F5" HeightRequest="60">
@@ -81,20 +96,9 @@
                             </Border.StrokeShape>
 
                             <Grid>
-                                <HorizontalStackLayout Spacing="10" 
-                                                       HorizontalOptions="Center" 
-                                                       VerticalOptions="Center">
-                                    <Image Source="clock.png" 
-                                           WidthRequest="24" 
-                                           HeightRequest="24" 
-                                           VerticalOptions="Center"/>
-
-                                    <Label x:Name="TimeDisplayLabel" 
-                                           Text="12:00 PM" 
-                                           TextColor="#9638E0" 
-                                           FontSize="16" 
-                                           FontAttributes="Bold"
-                                           VerticalOptions="Center"/>
+                                <HorizontalStackLayout Spacing="10" HorizontalOptions="Center" VerticalOptions="Center">
+                                    <Image Source="clock.png" WidthRequest="24" HeightRequest="24" VerticalOptions="Center"/>
+                                    <Label x:Name="TimeDisplayLabel" Text="12:00 PM" TextColor="#9638E0" FontSize="16" FontAttributes="Bold" VerticalOptions="Center"/>
                                 </HorizontalStackLayout>
 
                                 <TimePicker x:Name="RealTimePicker"

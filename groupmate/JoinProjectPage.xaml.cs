@@ -4,7 +4,7 @@ using Microsoft.Maui.Storage;
 using Microsoft.Maui.Networking;
 using System.Linq;
 
-namespace groupmate; 
+namespace groupmate;
 
 public partial class JoinProjectPage : ContentPage
 {
@@ -16,7 +16,7 @@ public partial class JoinProjectPage : ContentPage
 
     public JoinProjectPage()
     {
-        InitializeComponent(); 
+        InitializeComponent();
     }
 
     public class Project { public string Name { get; set; } public string Code { get; set; } }
@@ -57,22 +57,25 @@ public partial class JoinProjectPage : ContentPage
             }
 
             string userKey = Preferences.Get("UserKey", "");
-            if (string.IsNullOrEmpty(userKey)) return;
-
             var currentUser = await fbc.Child("Users").Child(userKey).OnceSingleAsync<User>();
 
             if (currentUser != null)
             {
+                var existingMembers = await fbc.Child("Projects").Child(targetProject.Key).Child("Members").OnceAsync<Member>();
+                if (existingMembers.Any(m => m.Object.Email == currentUser.Email))
+                {
+                    await DisplayAlert("Info", "You are already in this group.", "OK");
+                    Application.Current.MainPage = new HomePage();
+                    return;
+                }
+
                 var newMember = new Member
                 {
                     FullName = $"{currentUser.FirstName} {currentUser.LastName}",
                     Email = currentUser.Email
                 };
 
-                await fbc.Child("Projects")
-                         .Child(targetProject.Key)
-                         .Child("Members")
-                         .PostAsync(newMember);
+                await fbc.Child("Projects").Child(targetProject.Key).Child("Members").PostAsync(newMember);
 
                 await DisplayAlert("Success", $"Joined {targetProject.Object.Name}!", "OK");
                 Application.Current.MainPage = new HomePage();
@@ -84,19 +87,8 @@ public partial class JoinProjectPage : ContentPage
         }
     }
 
+    private void OnHomeClicked(object sender, TappedEventArgs e) => Application.Current.MainPage = new HomePage();
+    private void OnAddProjectTapped(object sender, TappedEventArgs e) => Application.Current.MainPage = new AddProjectPage();
+    private void OnProfileClicked(object sender, TappedEventArgs e) => Application.Current.MainPage = new ProfilePage();
 
-    private void OnBackClicked(object sender, EventArgs e)
-    {
-        Application.Current.MainPage = new HomePage();
-    }
-
-    private void OnHomeClicked(object sender, TappedEventArgs e)
-    {
-        Application.Current.MainPage = new HomePage();
-    }
-
-    private void OnAddProjectTapped(object sender, TappedEventArgs e)
-    {
-        Application.Current.MainPage = new AddProjectPage();
-    }
 }
